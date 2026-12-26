@@ -1,0 +1,1320 @@
+<!doctype html>
+<html lang="en" class="opening">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="DKU Online is a student-built digital community at Duke Kunshan University. A 3D campus model brings together campus information, resources and services.">
+<title>DKU Online · DKU Student Community</title>
+<link rel="canonical" href="https://jerryypy0414.github.io/DKU-Online/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DKU Online">
+<meta property="og:title" content="DKU Online · DKU Student Community">
+<meta property="og:description" content="DKU Online is a student-built digital community at Duke Kunshan University. A 3D campus model brings together campus information, resources and services.">
+<meta property="og:url" content="https://jerryypy0414.github.io/DKU-Online/">
+<meta property="og:image" content="https://jerryypy0414.github.io/DKU-Online/assets/film/poster.jpg?v=1a1734fbfb">
+<meta property="og:image:alt" content="The South Gate of Duke Kunshan University in DKU Online">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/campus/land-portrait.webp?v=36a36e70b8" media="(max-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/campus/land-landscape.webp?v=2da69bb203" media="not all and (max-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="icon" href="favicon.svg?v=ccc2ff4388">
+<script>
+  if ('scrollRestoration' in history) history.scrollRestoration='manual'
+  // Old bookmarks may contain a gallery state or a fragment.
+  try { if(location.hash || location.search) history.replaceState(null,'',location.pathname) } catch {}
+</script>
+<style>
+@font-face{font-family:Ink;src:url(assets/fonts/ink.ttf?v=7f8ab55e5d) format('truetype');font-display:swap}
+@font-face{font-family:Garamond;src:url(assets/fonts/italic.ttf?v=6d23ba295e) format('truetype');font-style:italic;font-display:swap}
+@font-face{font-family:DM;src:url(assets/fonts/sans.ttf?v=729b366fac) format('truetype');font-display:swap}
+:root{--paper:#f8f8f5;--ink:#0b254b;--blue:#052e91;--pad:5.25vw;--ease:cubic-bezier(.22,.73,.22,1);font-family:DM,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+body,h1,h2,p,ol{margin:0}
+html{scroll-behavior:smooth}
+html.opening,html.playing{overflow:hidden;overscroll-behavior:none}
+html.opening{scroll-behavior:auto;background:white}
+html.opening #site{pointer-events:none}
+button,a{color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{text-decoration:none}
+button{border:0;padding:0;background:none}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:2px solid currentColor;outline-offset:7px}
+button,svg{display:block}
+svg{flex:none}
+[hidden],html:lang(zh) [lang=en],html:lang(en) [lang=zh]{display:none!important}
+::selection{background:#bbe7ff;color:var(--ink)}
+/* Opening signature */
+#entry{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:white;overflow:hidden;touch-action:none}
+#entry .brand{width:clamp(300px,34vw,560px);max-width:78vw;max-height:52vh;overflow:visible}
+#entry:not(.running) .brand{visibility:hidden}
+#entry .spire,#entry .sail,#entry .word path{transform-box:fill-box;transform-origin:center}
+#home{height:100vh;height:100svh;position:relative;overflow:hidden;isolation:isolate;background:#244767;color:white}
+#gate,#home::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#gate{z-index:-2;object-fit:cover;object-position:89% 34%;display:block}
+#home::after{content:"";z-index:-1;background:
+ linear-gradient(180deg,rgba(2,21,49,.3),transparent 25%,transparent 74%,rgba(6,18,35,.32)),
+ linear-gradient(90deg,rgba(2,20,50,.63),rgba(6,28,52,.38) 32%,rgba(7,25,52,.035) 64%,transparent)}
+header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:max(3.75vh,env(safe-area-inset-top)) var(--pad) 0}
+header .brand{width:clamp(175px,15vw,258px)}
+header .brand .spire,header .brand .sail path:first-child,header .brand .word{fill:white}
+nav{display:flex;align-items:center;gap:clamp(23px,2.3vw,48px);font-size:clamp(15px,1.13vw,19px);line-height:1.3}
+nav a,nav .tablet-link,nav #language,#toplink{display:flex;align-items:center;gap:.65em;min-height:44px}
+nav a svg,#toplink svg{transition:transform .38s var(--ease)}
+nav #language{position:relative;justify-content:center;min-width:44px;margin-right:-.5em;font-size:.92em;letter-spacing:.035em}
+nav #language::before{content:"";position:absolute;left:calc(-1 * clamp(10px,1vw,21px));width:1px;height:1.02em;background:#fff6}
+.hero{position:absolute;top:51.5%;transform:translateY(-50%);left:8.1vw;text-shadow:0 2px 15px #001a3442}
+.kicker{font-size:clamp(14px,1.22vw,21px);letter-spacing:.15em;margin-left:.32em;line-height:1.7}
+.kicker:lang(en){letter-spacing:.022em}
+h1 .comma{display:inline-block;width:.52em;margin-left:-.06em;transform:translateX(-.21em)}
+.hero h1,.hero .kicker{white-space:nowrap}
+h1{font-weight:400;line-height:1.19;font-family:Ink,"Kaiti SC",STKaiti,serif;font-size:min(7.12vw,14.6vh);letter-spacing:.02em;margin:.13em 0 .375em -.04em}
+h1:lang(en){font:italic 400 min(7.45vw,15.5vh)/1.05 Garamond,Georgia,serif;letter-spacing:-.035em;margin:.03em 0 .3em -.025em}
+.movie-link{display:flex;align-items:center;gap:1.05em;color:white;font-size:clamp(14px,1.18vw,20px);letter-spacing:.12em;margin-left:.3em;text-shadow:0 1px 8px #00122470}
+.movie-link:lang(en){letter-spacing:.02em}
+.movie-link .play{width:clamp(52px,4.28vw,78px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1px solid #ffffffd9;background:#0f24462e;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .35s,color .35s,transform .4s var(--ease)}
+.play svg{width:34%;margin-left:4%;fill:currentColor}
+.movie-link time{letter-spacing:.035em;font-size:.85em;color:#f5f8ff;border-left:1px solid #ffffff82;padding-left:1.15em;line-height:1}
+.more{position:absolute;display:grid;place-items:center;bottom:max(2.25vh,env(safe-area-inset-bottom));left:50%;translate:-50% 0;width:50px;height:50px;transition:transform .35s;filter:drop-shadow(0 1px 4px #0004)}
+.more svg{width:23px}
+#contributors{padding:clamp(64px,5.6vw,110px) 8.4vw 0;background:var(--paper)}
+.credits{padding-bottom:clamp(62px,6vw,110px)}
+h2{font:italic 400 clamp(48px,5.1vw,96px)/1.05 Garamond,Georgia,serif;color:var(--blue);letter-spacing:-.038em}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin-top:clamp(36px,3.6vw,74px);gap:clamp(35px,3.3vw,68px) 4vw;list-style:none}
+.people li{border-top:1px solid #243f6a36;padding-top:clamp(18px,1.5vw,30px)}
+.people h3{margin:0;font-size:clamp(24px,2vw,39px);font-weight:400;letter-spacing:-.04em;line-height:1.16}
+.role{font-size:clamp(13px,.98vw,19px);letter-spacing:.06em;line-height:1.5;margin-top:.54em;color:var(--blue);font-weight:500}
+.bio{font-size:clamp(15px,1.1vw,22px);line-height:1.82;color:#394e6b;margin-top:.86em;text-wrap:pretty;line-break:strict}
+.role:lang(en){letter-spacing:0;font-size:clamp(14px,1.04vw,20px)}
+.bio:lang(en){line-height:1.59;font-size:clamp(15px,1.14vw,23px);letter-spacing:-.008em}
+footer{border-top:1px solid #10285730;display:flex;align-items:center;justify-content:space-between;padding:24px 0 max(24px,env(safe-area-inset-bottom));gap:30px;font-size:clamp(13px,1.03vw,18px)}
+footer p{display:flex;align-items:center;gap:1.1em;line-height:1.8;letter-spacing:.04em;color:#455876}
+footer p:lang(en){letter-spacing:0}
+footer svg{height:2.54em}
+#toplink{flex-shrink:0;gap:1em}
+#toplink svg{height:1.3em}
+#film{width:100vw;max-width:none;height:100%;max-height:none;border:none;margin:0;padding:0;overflow:hidden;background:#03070d;color:white}
+#film[open]{display:grid;place-items:center}
+#film::backdrop{background:#03070d}
+#film-fill{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(1.8vmax) saturate(.82);pointer-events:none}
+#film video{display:block;position:relative;width:min(100%,calc(100vh * var(--frame,16/9)));width:min(100%,calc(100dvh * var(--frame,16/9)));height:auto;max-height:100%;aspect-ratio:var(--frame,16/9);object-fit:contain;border:0;border-radius:0;box-shadow:none;background:#03070d}
+#film video:fullscreen{width:100%;height:100%}
+#dismiss{position:absolute;top:max(20px,env(safe-area-inset-top));right:max(22px,env(safe-area-inset-right));padding:12px;border:1px solid #ffffff75;background:#020c2380;backdrop-filter:blur(8px);border-radius:50%;transition:background .25s}
+#dismiss svg{width:23px}
+@media(hover:hover){
+  nav a:hover svg{transform:translate(3px,3px)}
+  nav #language:hover{text-decoration:underline;text-underline-offset:5px}
+  .movie-link:hover .play{background:white;color:var(--blue);transform:scale(1.07)}
+  .more:hover{transform:translateY(5px)}
+  #toplink:hover svg{transform:translateY(-4px)}
+  #dismiss:hover{background:#2f4057}
+}
+@media(min-aspect-ratio:2/1){
+  #gate{object-position:89% 29%}
+  header .brand{width:min(16vw,28vh)}
+}
+@media(max-width:980px){
+  .people{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6vw}
+  #contributors{padding-inline:6vw}
+}
+@media(max-aspect-ratio:5/4) and (min-aspect-ratio:1/1){
+  .hero{left:6vw}
+  h1{font-size:6.8vw}
+  h1:lang(en){font-size:6.8vw}
+  #gate{object-position:84% 38%}
+}
+@media(max-aspect-ratio:1/1){
+  :root{--pad:6vw}
+  header{padding-top:max(3.3svh,env(safe-area-inset-top))}
+  header .brand{width:clamp(157px,29vw,210px)}
+  #gate{object-position:64% 38%}
+  #home::after{background:linear-gradient(to bottom,rgba(1,19,48,.48),transparent 24%,transparent 51%,rgba(1,16,37,.31) 63%,rgba(3,18,43,.79) 83%,rgba(1,14,34,.76))}
+  .hero{top:auto;bottom:calc(8svh + env(safe-area-inset-bottom));left:var(--pad);transform:none}
+  h1{font-size:min(13vw,9.6svh);margin:.12em 0 .38em -.025em}
+  h1:lang(en){font-size:min(14vw,10.5svh);margin:.09em 0 .32em -.015em}
+  .kicker{font-size:clamp(12.5px,3.4vw,18px);letter-spacing:.09em}
+  .kicker:lang(en){font-size:clamp(12px,3.36vw,18px);letter-spacing:0}
+  .movie-link .play{width:clamp(44px,6.45svh,58px)}
+  .more{left:auto;translate:0;right:4.5vw;bottom:calc(8svh + env(safe-area-inset-bottom))}
+}
+@media(max-width:680px){
+  #contributors{padding:62px 7vw 0}
+  h2{font-size:clamp(43px,10.8vw,68px)}
+  .credits{padding-bottom:44px}
+  .people{grid-template-columns:1fr;gap:26px;margin-top:30px}
+  .people li{padding-top:19px}
+  .byline{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
+  .people h3{font-size:clamp(22px,5.7vw,26px)}
+  .role{margin:0;font-size:12.5px;letter-spacing:.03em}
+  .role:lang(en){font-size:13px;margin-top:5px}
+  .bio{margin-top:.75em;font-size:14.5px;line-height:1.8}
+  .byline:lang(en){display:block}
+  footer{gap:10px;padding:18px 0 max(18px,env(safe-area-inset-bottom));font-size:12px}
+  footer p{letter-spacing:0;gap:12px;max-width:81%}
+  footer p svg{height:30px}
+  #toplink span{display:none}
+  #toplink{justify-content:center;width:44px}
+  #toplink svg{height:1.7em}
+  #dismiss{top:max(15px,env(safe-area-inset-top));right:15px;padding:10px}
+}
+@media(max-width:550px){
+  header .brand{width:clamp(128px,38vw,172px)}
+  nav{gap:15px;font-size:13px}
+  nav a{gap:.34em}
+  nav #language{min-width:35px;margin-right:-8px;font-size:13px}
+  nav #language::before{left:-4px}
+  #entry .brand{width:72vw}
+}
+@media(max-width:365px){
+  nav a svg{display:none}
+  nav{font-size:12px}
+  header .brand{width:37vw}
+  .byline{display:block}
+  .role{margin-top:5px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  header{padding-top:max(2.1vh,env(safe-area-inset-top))}
+  header .brand{width:clamp(116px,20vw,152px)}
+  nav{font-size:13px}
+  nav #language{font-size:12px}
+  .kicker{font-size:min(12px,2.1vw)}
+  .hero{top:54%}
+  .movie-link{font-size:12px}
+  .movie-link .play{width:40px}
+  .more{bottom:1vh}
+}
+/* Project and contact */
+nav .short{display:none}
+nav a.long{display:flex}
+.join{display:inline-flex;align-items:center;justify-content:center;gap:.75em;white-space:nowrap;line-height:1.25;letter-spacing:.04em;transition:color .24s,background .24s}
+.join svg{width:1em;height:1em;transition:transform .26s var(--ease)}
+nav .join{border:1px solid #ffffff9c;border-radius:2em;padding:.72em 1.24em;color:white;font-size:.93em}
+#project{display:grid;grid-template-columns:1.08fr 1fr;align-items:start;gap:8vw;padding:clamp(64px,6.2vw,120px) 8.4vw;background:#e9f0f5;color:#324b66;font-size:clamp(15px,1.15vw,21px);line-height:1.88;text-wrap:pretty}
+#project:lang(en){font-size:clamp(16px,1.22vw,22px);line-height:1.56}
+.lead{color:var(--ink);font-size:clamp(22px,1.88vw,36px);line-height:1.54;margin:1.06em 0 .65em;letter-spacing:-.01em;font-weight:500;text-wrap:balance}
+.lead:lang(en){line-height:1.28;letter-spacing:-.028em}
+.plans{padding-top:clamp(8px,.75vw,16px)}
+.date{font-size:clamp(16px,1.33vw,25px);line-height:1.6;color:var(--ink);margin-bottom:1.35em}
+.date strong{font-weight:600;color:var(--blue)}
+details{border-top:1px solid #10285738}
+details:last-of-type{border-bottom:1px solid #10285738}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;color:var(--ink);line-height:1.6;cursor:pointer;font-weight:500;font-size:1.04em;padding:1em 0;touch-action:manipulation}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:16px;height:16px;flex:none;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
+details[open] summary{color:var(--blue)}
+details[open] summary::after{background-size:100% 1.5px,0 0}
+.detail{padding:0 0 1.4em;font-size:.96em}
+.detail p+p,.detail li+li{margin-top:.68em}
+ol.detail{padding-left:1.6em}
+.detail li{padding-left:.28em}
+.detail li::marker{color:var(--blue);font-variant-numeric:tabular-nums}
+.invitation{margin:1.45em 0 1.2em}
+.plans .join{background:var(--blue);color:white;padding:.94em 1.66em;font-size:.97em;border-radius:2em;min-height:46px}
+.plans .join:focus-visible{outline-color:var(--blue)}
+html.contact-open{overflow:hidden;overscroll-behavior:none}
+#contact{padding:0;border:0;border-radius:16px;background:var(--paper);color:var(--ink);width:min(526px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 40px);box-shadow:0 24px 100px #00133345}
+#contact::backdrop{background:rgba(0,16,40,.6);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.contact-body{position:relative;padding:38px 36px 13px}
+.join-heading{display:flex;align-items:center;gap:13px}
+.join-heading svg{height:46px}
+#join-title{font:500 26px/1.2 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.04em}
+#join-title:lang(en){font:italic 400 42px/1.1 Garamond,Georgia,serif;letter-spacing:-.03em}
+#close-contact{position:absolute;top:12px;right:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+#close-contact svg{width:23px}
+#contact{overscroll-behavior:contain;overflow:auto}
+#join-welcome,#contact-name{color:#394e6b;font-size:15px;line-height:1.58;text-wrap:pretty}
+#join-welcome{margin-top:22px}
+#join-welcome p:nth-child(-n+2){font-weight:550;font-size:clamp(17px,2vw,19px);line-height:1.38;color:var(--ink);margin-bottom:12px;letter-spacing:-.015em}
+#join-welcome:lang(zh){line-height:1.85}
+#join-welcome:lang(zh) p:nth-child(2){letter-spacing:.01em;line-height:1.6}
+#contact-name{margin:14px 0 20px}
+#contact-name strong{color:var(--ink);font-weight:600;white-space:nowrap}
+#contact dl{margin:0}
+#contact dl>div{position:relative;border-top:1px solid #12345632;padding:16px 0 15px}
+#contact dt{color:#455876;font:inherit;font-size:13px;letter-spacing:.035em}
+#contact dd{display:flex;align-items:baseline;justify-content:space-between;margin:6px 0 0;gap:10px;font-size:21px;line-height:1.26;letter-spacing:-.02em}
+#contact dd>a,#contact dd>span{overflow-wrap:anywhere;max-width:calc(100% - 44px);user-select:all;-webkit-user-select:all}
+#email{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#28467466;text-underline-offset:4px}
+.copy{font-size:14px;min-width:52px;min-height:44px;position:absolute;right:-7px;top:calc(50% - 19px);color:var(--blue)}
+#copy-note{min-height:22px;font-size:13px;color:var(--blue);line-height:1.6}
+@media(hover:hover){
+  nav .join:hover{background:white;color:var(--blue)}
+  .plans .join:hover{background:#0a408c}
+  .join:hover svg{transform:translate(2px,-2px)}
+  summary:hover,#email:hover{color:var(--blue)}
+  #close-contact:hover{background:#e8edf3}
+  .copy:hover{text-decoration:underline;text-underline-offset:4px}
+}
+@media(max-width:980px){
+  #project{padding-inline:6vw;gap:5.5vw}
+}
+@media(max-width:800px){
+  #project{grid-template-columns:minmax(0,1fr);gap:24px;padding:56px 7vw}
+  .plans{padding:0}
+  .date{margin-bottom:1em}
+  .lead{font-size:21px;margin-top:1em}
+}
+@media(min-width:681px) and (max-width:780px){
+  header .brand{width:169px}
+  nav{font-size:14px;gap:19px}
+  nav .join{padding-inline:1em}
+}
+@media(max-width:680px){
+  nav .short{display:inline}
+  nav .long,nav a.long,nav a svg{display:none}
+  header .brand{width:clamp(114px,36.5vw,166px)}
+  nav{gap:clamp(13px,3.6vw,22px);font-size:13px}
+  nav .join{gap:.3em;padding:.68em .9em;font-size:13px}
+  nav #language::before{content:none}
+  nav #language{min-width:29px;margin-right:-5px;font-size:13px}
+  #project{line-height:1.78}
+  .lead{font-size:clamp(18px,5.4vw,21px);letter-spacing:0;line-height:1.46}
+  .detail{font-size:14.5px}
+}
+@media(max-width:440px){
+  .contact-body{padding:30px 24px 10px}
+  #contact dd{font-size:clamp(17px,5.25vw,21px)}
+}
+@media(max-width:380px){
+  nav .join svg{display:none}
+  nav{gap:12px}
+  nav .join{padding:.6em .76em}
+  #join-welcome,#contact-name{font-size:14px}
+  .contact-body{padding:24px 18px 8px}
+  #join-welcome{margin-top:16px}
+  #contact dl>div{padding:12px 0}
+}
+/* DKU OS. The application buttons follow the positions in each Web build capture. */
+#tablet{display:grid;grid-template-columns:30% minmax(0,1fr);align-items:center;gap:6%;margin:0 8.4vw;padding:clamp(74px,7vw,132px) 0;border-bottom:1px solid #10285730}
+.tablet-intro>p{margin:1.15em 0 1.6em;font-size:clamp(16px,1.31vw,24px);line-height:1.7;color:#394e6b;text-wrap:pretty}
+.tablet-intro>p:lang(zh){line-height:1.9}
+#tablet-hint{font-size:clamp(13px,1.01vw,18px);margin:1.2em 0 0;line-height:1.5;color:#476179}
+#play-demo{color:var(--blue);margin-left:0;text-shadow:none;width:max-content;max-width:100%}
+#play-demo .play{border-color:#073a8d9c;background:none}
+#play-demo time{color:#395987;border-color:#23477f52}
+#device{position:relative;aspect-ratio:1102/798;border-radius:4.16% / 5.74%;isolation:isolate;background:#16253b;box-shadow:0 1px 0 1px #46525e,0 3px 0 1px #1b2531,0 8px 12px -4px #001a3950,0 25px 45px -18px #06214752}
+#device img,#app-icons{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;display:block}
+#device img{object-fit:fill;user-select:none;-webkit-user-drag:none}
+#device .launch{position:absolute;display:block;border-radius:17%;outline-offset:0;transition:background .2s,box-shadow .2s}
+#device .launch:focus-visible{outline:3px solid white;background:#fff2;box-shadow:0 0 0 5px #002b7bab}
+#device .launch:active{background:#00133c33}
+html.app-open{overflow:hidden;overscroll-behavior:none}
+#app-viewer{border:0;background:transparent;padding:0;color:#fff;max-width:none;max-height:none;width:min(94vw,1180px,calc((100dvh - 138px)*1.381));overflow:visible}
+#app-viewer::backdrop{background:#071323e8;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.app-cap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-bottom:12px}
+.app-cap h3{font-weight:500;font-size:clamp(17px,1.7vw,24px);margin:0}
+.app-cap>span{justify-self:end;font-size:14px;color:#ccd6e5}
+#close-app{display:flex;min-height:44px;align-items:center;justify-self:start;gap:.42em;font-size:15px}
+#close-app svg{width:1.25em}
+.app-picture{width:100%;position:relative;aspect-ratio:1102/798}
+.app-picture img{display:block;width:100%;height:100%;object-fit:fill;border-radius:4.16% / 5.74%}
+.app-foot{text-align:center;color:#ccd6e5;font-size:13px;line-height:1.5;margin-top:16px}
+nav #language{white-space:nowrap}
+@media(hover:hover){
+  #play-demo:hover .play{background:var(--blue);color:white}
+  #device .launch:hover{background:#ffffff18;box-shadow:inset 0 0 0 1px #ffffff8f,0 4px 14px #0001}
+  #close-app:hover{text-decoration:underline;text-underline-offset:.28em}
+}
+@media(max-width:1000px){
+  #tablet{margin:0 6vw;grid-template-columns:31% minmax(0,1fr);gap:5%}
+}
+@media(max-width:870px){
+  nav .tablet-link{display:none}
+  #tablet{display:flex;flex-direction:column;align-items:stretch;gap:30px;padding:58px 0 66px;margin:0 7vw}
+  .tablet-intro{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:26px}
+  .tablet-intro h2{grid-column:1}
+  .tablet-intro>p{margin:1em 0 0;grid-column:1}
+  #play-demo{grid-column:2;grid-row:1 / span 2}
+  #tablet-hint{margin-top:1em;grid-column:1/-1}
+}
+@media(max-width:650px) and (orientation:portrait){
+  #device,.app-picture{aspect-ratio:456/722}
+  #device,.app-picture img{border-radius:5.74% / 3.62%}
+  #device{width:min(100%,456px);align-self:center}
+  #app-viewer{width:min(94vw,540px,calc((100dvh - 128px)*.63158))}
+  .app-cap{margin-bottom:8px}
+  .app-cap h3{font-size:16px}
+  .app-cap>span,.app-foot,#close-app{font-size:13px}
+}
+@media(max-width:650px){
+  .tablet-intro{display:block}
+  .tablet-intro>p{font-size:15px;margin:.95em 0 1.2em}
+  #tablet-hint{margin:12px 0 0}
+  #tablet{gap:22px}
+}
+@media(max-height:470px) and (orientation:landscape){
+  #app-viewer{width:calc((100dvh - 82px)*1.381)}
+  .app-cap{margin-bottom:3px}
+  .app-foot{font-size:11px;margin-top:6px}
+  .app-cap>span,#close-app{font-size:13px}
+  .app-cap h3{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  :root{scroll-behavior:auto}
+  *{transition:none!important}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:535px){
+  #tablet{display:grid;grid-template-columns:minmax(0,1fr) min(58vw,calc((100dvh - 58px)*1.381));margin:0 4vw;padding:26px 0;gap:3vw;align-items:center}
+  #tablet .tablet-intro{display:block}
+  #tablet-heading{font-size:clamp(28px,5vw,41px)}
+  #tablet .tablet-intro>p{font-size:14px;margin:12px 0;line-height:1.42}
+  #tablet #tablet-hint{font-size:12px;margin:5px 0 0}
+  #contact{width:min(810px,calc(100vw - 28px));max-height:calc(100dvh - 20px)}
+  .contact-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(199px,.92fr);grid-template-rows:auto auto auto auto;column-gap:clamp(16px,4vw,36px);padding:18px 24px 10px}
+  .join-heading{grid-area:1/1}
+  .join-heading svg{height:34px}
+  #join-title:lang(en){font-size:34px}
+  #join-title:lang(zh){font-size:24px}
+  #join-welcome{grid-column:1;grid-row:2/5;margin-top:12px;font-size:13px;line-height:1.45}
+  #join-welcome p:nth-child(-n+2){font-size:15px;line-height:1.37;margin-bottom:8px}
+  #contact-name{grid-column:2;grid-row:2;margin:10px 0 12px;font-size:14px;line-height:1.4}
+  #close-contact{top:7px;right:10px}
+  #contact dl{grid-area:3/2}
+  #contact dl>div{padding:10px 0}
+  #contact dd{font-size:18px}
+  #copy-note{grid-area:4/2}
+}
+</style>
+</head>
+<body>
+<div id="entry" role="status" aria-label="DKU Online"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 447 102" role="img" aria-label="DKU Online" class="brand">
+<g transform="scale(.167785235) translate(-136 -64)">
+  <g class="sail">
+    <path fill="#052e91" d="M350 436Q416 550 431 655L475 655Q438 532 350 436Z"/>
+    <path fill="#19bff2" d="M390 243C407 378 487 549 584 660Q527 656 474 655Q441 550 358 456L348 435Q386 341 390 243Z"/>
+  </g>
+  <path class="spire" fill="#052e91" d="M136 660Q210 655 280 655C302 578 324 503 350 436C374 378 395 293 391 245L382 79C381 59 355 59 354 79C350 183 346 275 316 370C277 465 211 578 136 660Z"/>
+</g>
+<g class="word" fill="#052e91">
+  <path d="M90 76V74.96L95.41 72.29V36.71L90 34.04V33H110.91Q118.41 33 123.65 35.54Q128.9 38.08 131.66 42.51Q134.43 46.94 134.43 52.55Q134.43 57.63 132.64 61.89Q130.85 66.16 127.62 69.32Q124.4 72.48 120 74.24Q115.6 76 110.46 76ZM108.7 36.58H103.55V72.42H109.68Q114.82 72.42 118.44 70.23Q122.05 68.05 123.98 64.04Q125.9 60.04 125.9 54.57Q125.9 46.36 121.5 41.47Q117.1 36.58 108.7 36.58Z"/>
+  <path d="M139.45 76V74.96L144.86 72.29V36.71L139.45 34.04V33H158.47V34.04L153 36.71V72.29L158.47 74.96V76ZM153.07 54.17 170.98 36.32 166.29 34.04V33H180.95V34.04L176.72 35.8L160.75 51.24L179.84 73.13L184.21 74.96V76H171.83Z"/>
+  <path d="M208.71 76.65Q203.36 76.65 199.26 74.83Q195.15 73 192.81 68.93Q190.46 64.86 190.46 58.28V36.71L185.06 34.04V33H204.08V34.04L198.67 36.71V57.89Q198.67 63.3 200.37 66.42Q202.06 69.55 204.89 70.89Q207.73 72.22 211.25 72.22Q214.11 72.22 216.56 71.02Q219 69.81 220.5 67.17Q222 64.53 222 60.17V36.58L215.74 34.04V33H231.97V34.04L226.56 36.65V58.28Q226.56 64.86 224.28 68.93Q222 73 217.96 74.83Q213.92 76.65 208.71 76.65Z"/>
+  <path d="M273.21 76.65Q268.45 76.65 264.38 74.99Q260.31 73.33 257.31 70.36Q254.31 67.4 252.65 63.33Q250.99 59.26 250.99 54.5Q250.99 49.68 252.65 45.64Q254.31 41.6 257.31 38.64Q260.31 35.67 264.38 34.01Q268.45 32.35 273.21 32.35Q277.96 32.35 282.03 34.01Q286.11 35.67 289.1 38.64Q292.1 41.6 293.76 45.64Q295.42 49.68 295.42 54.5Q295.42 59.26 293.76 63.33Q292.1 67.4 289.1 70.36Q286.11 73.33 282.03 74.99Q277.96 76.65 273.21 76.65ZM274.38 73.33Q278.03 73.33 280.8 71.24Q283.57 69.16 285.13 65.38Q286.69 61.6 286.69 56.45Q286.69 50.13 284.77 45.44Q282.85 40.75 279.56 38.18Q276.27 35.61 272.23 35.61Q268.58 35.61 265.78 37.66Q262.98 39.71 261.35 43.49Q259.72 47.27 259.72 52.42Q259.72 58.73 261.71 63.43Q263.69 68.12 266.98 70.72Q270.27 73.33 274.38 73.33Z"/>
+  <path d="M299.79 76V74.96L304.02 72.87V53.2L299.98 50.27V49.61L310.28 45.77H310.93L311.52 50.59H311.84Q314.25 48.25 316.5 47.01Q318.75 45.77 321.61 45.77Q325.52 45.77 328.03 47.76Q330.54 49.74 330.54 53.65V72.87L334.77 74.96V76H319.14V74.96L322.98 72.87V56.45Q322.98 53.98 321.45 52.64Q319.92 51.31 317.57 51.31Q316.08 51.31 314.38 51.83Q312.69 52.35 311.58 53.26V72.87L315.42 74.96V76Z"/>
+  <path d="M337.77 76V74.96L342.07 72.87V34.56L337.97 31.37V30.72L348.98 27.14H349.56V72.87L353.54 74.96V76Z"/>
+  <path d="M365.46 38.8Q363.57 38.8 362.33 37.53Q361.1 36.26 361.1 34.37Q361.1 32.48 362.33 31.24Q363.57 30 365.46 30Q367.35 30 368.62 31.24Q369.89 32.48 369.89 34.37Q369.89 36.26 368.62 37.53Q367.35 38.8 365.46 38.8ZM357.64 76V74.96L361.88 72.87V53.2L357.84 50.07V49.35L368.78 45.77H369.43V72.87L373.41 74.96V76Z"/>
+  <path d="M377.12 76V74.96L381.36 72.87V53.2L377.32 50.27V49.61L387.61 45.77H388.26L388.85 50.59H389.18Q391.59 48.25 393.83 47.01Q396.08 45.77 398.95 45.77Q402.86 45.77 405.37 47.76Q407.87 49.74 407.87 53.65V72.87L412.11 74.96V76H396.47V74.96L400.32 72.87V56.45Q400.32 53.98 398.79 52.64Q397.25 51.31 394.91 51.31Q393.41 51.31 391.72 51.83Q390.02 52.35 388.92 53.26V72.87L392.76 74.96V76Z"/>
+  <path d="M429.44 76.65Q422.86 76.65 419.08 72.81Q415.3 68.96 415.3 62.58Q415.3 57.63 417.35 53.85Q419.41 50.07 422.86 47.92Q426.31 45.77 430.48 45.77Q435.69 45.77 438.63 49.35Q441.56 52.94 441.62 59.45L441.36 59.78H422.6Q422.6 62.64 423.64 65.09Q424.68 67.53 427 69.03Q429.31 70.53 433.22 70.53Q435.04 70.53 437.13 69.97Q439.21 69.42 441.49 68.25H441.69V69.16Q440.12 72.35 436.93 74.5Q433.74 76.65 429.44 76.65ZM429.18 48.7Q426.57 48.7 424.91 50.82Q423.25 52.94 422.79 56.85H435.3Q434.72 52.35 433.19 50.53Q431.65 48.7 429.18 48.7Z"/>
+</g>
+</svg></div>
+<main id="site" inert>
+  <section id="home" aria-labelledby="headline">
+    <canvas id="gate" width="2048" height="1152" aria-hidden="true"></canvas>
+    <header>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 447 102" role="img" aria-label="DKU Online" class="brand">
+<g transform="scale(.167785235) translate(-136 -64)">
+  <g class="sail">
+    <path fill="#052e91" d="M350 436Q416 550 431 655L475 655Q438 532 350 436Z"/>
+    <path fill="#19bff2" d="M390 243C407 378 487 549 584 660Q527 656 474 655Q441 550 358 456L348 435Q386 341 390 243Z"/>
+  </g>
+  <path class="spire" fill="#052e91" d="M136 660Q210 655 280 655C302 578 324 503 350 436C374 378 395 293 391 245L382 79C381 59 355 59 354 79C350 183 346 275 316 370C277 465 211 578 136 660Z"/>
+</g>
+<g class="word" fill="#052e91">
+  <path d="M90 76V74.96L95.41 72.29V36.71L90 34.04V33H110.91Q118.41 33 123.65 35.54Q128.9 38.08 131.66 42.51Q134.43 46.94 134.43 52.55Q134.43 57.63 132.64 61.89Q130.85 66.16 127.62 69.32Q124.4 72.48 120 74.24Q115.6 76 110.46 76ZM108.7 36.58H103.55V72.42H109.68Q114.82 72.42 118.44 70.23Q122.05 68.05 123.98 64.04Q125.9 60.04 125.9 54.57Q125.9 46.36 121.5 41.47Q117.1 36.58 108.7 36.58Z"/>
+  <path d="M139.45 76V74.96L144.86 72.29V36.71L139.45 34.04V33H158.47V34.04L153 36.71V72.29L158.47 74.96V76ZM153.07 54.17 170.98 36.32 166.29 34.04V33H180.95V34.04L176.72 35.8L160.75 51.24L179.84 73.13L184.21 74.96V76H171.83Z"/>
+  <path d="M208.71 76.65Q203.36 76.65 199.26 74.83Q195.15 73 192.81 68.93Q190.46 64.86 190.46 58.28V36.71L185.06 34.04V33H204.08V34.04L198.67 36.71V57.89Q198.67 63.3 200.37 66.42Q202.06 69.55 204.89 70.89Q207.73 72.22 211.25 72.22Q214.11 72.22 216.56 71.02Q219 69.81 220.5 67.17Q222 64.53 222 60.17V36.58L215.74 34.04V33H231.97V34.04L226.56 36.65V58.28Q226.56 64.86 224.28 68.93Q222 73 217.96 74.83Q213.92 76.65 208.71 76.65Z"/>
+  <path d="M273.21 76.65Q268.45 76.65 264.38 74.99Q260.31 73.33 257.31 70.36Q254.31 67.4 252.65 63.33Q250.99 59.26 250.99 54.5Q250.99 49.68 252.65 45.64Q254.31 41.6 257.31 38.64Q260.31 35.67 264.38 34.01Q268.45 32.35 273.21 32.35Q277.96 32.35 282.03 34.01Q286.11 35.67 289.1 38.64Q292.1 41.6 293.76 45.64Q295.42 49.68 295.42 54.5Q295.42 59.26 293.76 63.33Q292.1 67.4 289.1 70.36Q286.11 73.33 282.03 74.99Q277.96 76.65 273.21 76.65ZM274.38 73.33Q278.03 73.33 280.8 71.24Q283.57 69.16 285.13 65.38Q286.69 61.6 286.69 56.45Q286.69 50.13 284.77 45.44Q282.85 40.75 279.56 38.18Q276.27 35.61 272.23 35.61Q268.58 35.61 265.78 37.66Q262.98 39.71 261.35 43.49Q259.72 47.27 259.72 52.42Q259.72 58.73 261.71 63.43Q263.69 68.12 266.98 70.72Q270.27 73.33 274.38 73.33Z"/>
+  <path d="M299.79 76V74.96L304.02 72.87V53.2L299.98 50.27V49.61L310.28 45.77H310.93L311.52 50.59H311.84Q314.25 48.25 316.5 47.01Q318.75 45.77 321.61 45.77Q325.52 45.77 328.03 47.76Q330.54 49.74 330.54 53.65V72.87L334.77 74.96V76H319.14V74.96L322.98 72.87V56.45Q322.98 53.98 321.45 52.64Q319.92 51.31 317.57 51.31Q316.08 51.31 314.38 51.83Q312.69 52.35 311.58 53.26V72.87L315.42 74.96V76Z"/>
+  <path d="M337.77 76V74.96L342.07 72.87V34.56L337.97 31.37V30.72L348.98 27.14H349.56V72.87L353.54 74.96V76Z"/>
+  <path d="M365.46 38.8Q363.57 38.8 362.33 37.53Q361.1 36.26 361.1 34.37Q361.1 32.48 362.33 31.24Q363.57 30 365.46 30Q367.35 30 368.62 31.24Q369.89 32.48 369.89 34.37Q369.89 36.26 368.62 37.53Q367.35 38.8 365.46 38.8ZM357.64 76V74.96L361.88 72.87V53.2L357.84 50.07V49.35L368.78 45.77H369.43V72.87L373.41 74.96V76Z"/>
+  <path d="M377.12 76V74.96L381.36 72.87V53.2L377.32 50.27V49.61L387.61 45.77H388.26L388.85 50.59H389.18Q391.59 48.25 393.83 47.01Q396.08 45.77 398.95 45.77Q402.86 45.77 405.37 47.76Q407.87 49.74 407.87 53.65V72.87L412.11 74.96V76H396.47V74.96L400.32 72.87V56.45Q400.32 53.98 398.79 52.64Q397.25 51.31 394.91 51.31Q393.41 51.31 391.72 51.83Q390.02 52.35 388.92 53.26V72.87L392.76 74.96V76Z"/>
+  <path d="M429.44 76.65Q422.86 76.65 419.08 72.81Q415.3 68.96 415.3 62.58Q415.3 57.63 417.35 53.85Q419.41 50.07 422.86 47.92Q426.31 45.77 430.48 45.77Q435.69 45.77 438.63 49.35Q441.56 52.94 441.62 59.45L441.36 59.78H422.6Q422.6 62.64 423.64 65.09Q424.68 67.53 427 69.03Q429.31 70.53 433.22 70.53Q435.04 70.53 437.13 69.97Q439.21 69.42 441.49 68.25H441.69V69.16Q440.12 72.35 436.93 74.5Q433.74 76.65 429.44 76.65ZM429.18 48.7Q426.57 48.7 424.91 50.82Q423.25 52.94 422.79 56.85H435.3Q434.72 52.35 433.19 50.53Q431.65 48.7 429.18 48.7Z"/>
+</g>
+</svg>
+      <nav aria-label="Navigation">
+        <a class="long" href="#project"><span lang="zh">项目介绍</span><span lang="en">About</span></a>
+        <button class="tablet-link" type="button" aria-haspopup="dialog" aria-controls="film">DKU OS</button>
+        <a href="#contributors"><span class="long">Contributors</span><span class="short"><span lang="zh">团队</span><span lang="en">Team</span></span><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M2.5 2.5 13 13M3 13h10V3"/></svg></a>
+        <button class="join" type="button" aria-haspopup="dialog" aria-controls="contact"><span lang="zh">加入我们</span><span lang="en">Join us</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 13.5 13 3M3 3h10v10"/></svg></button>
+        <button type="button" id="language" aria-label="简体中文">中文</button>
+      </nav>
+    </header>
+    <div class="hero">
+      <p class="kicker"><span lang="zh">由学生共建的线上公共数字社区</span><span lang="en">An online community by DKU students</span></p>
+      <h1 id="headline"><span lang="zh">昆杜<span class="comma">，</span>线上见</span><span lang="en">See you online</span></h1>
+      <button id="watch" class="movie-link" type="button" aria-haspopup="dialog" aria-controls="film">
+        <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 4.5c0-1.1.88-1.5 1.78-1l13.1 7.55c.8.46.8 1.44 0 1.9L7.38 20.5c-.89.51-1.78.09-1.78-1z"/></svg></span>
+        <span lang="zh">校园短片</span><span lang="en">Campus film</span><time datetime="PT30S">00:30</time>
+      </button>
+    </div>
+    <a class="more" href="#project" aria-label="About the project">
+      <svg viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M12 1v26m-9-9 9 9 9-9"/></svg>
+    </a>
+  </section>
+  <section id="project" aria-labelledby="mission-heading">
+    <div class="purpose">
+      <h2 id="mission-heading">Our mission</h2>
+      <p class="lead">
+        <span lang="zh">DKU Online 是全体昆杜学生<br>共享的线上公共数字社区。</span>
+        <span lang="en">DKU Online is a shared digital community for every student at Duke Kunshan University.</span>
+      </p>
+      <p>
+        <span lang="zh">平台以昆杜的 3D 校园模型为载体，整合校内信息、资源和服务。</span>
+        <span lang="en">The platform brings campus information, resources and services together in a 3D model of Duke Kunshan University.</span>
+      </p>
+    </div>
+    <div class="plans">
+      <p class="date">
+        <span lang="zh">首轮内测预计在 <strong>2027 年春季学期中期</strong> 启动。</span>
+        <span lang="en">We plan to begin our first closed beta <strong>midway through the spring 2027 semester.</strong></span>
+      </p>
+      <details>
+        <summary><span lang="zh">内测前的准备</span><span lang="en">Preparing for the beta</span></summary>
+        <div class="detail">
+          <p><span lang="zh">内测前，我们需要自行部署服务器、注册域名、完成网站备案，并安排好上线后的运营与维护。</span><span lang="en">Before testing starts, we need to deploy our servers, register a domain, complete the website filing and plan for ongoing operations and maintenance.</span></p>
+          <p><span lang="zh">我们考虑由几位团队成员共同成立一家公司，以公司名义采购服务器、注册域名、办理备案并运营项目。这个方案仍在评估中。</span><span lang="en">Several team members are considering forming a company to purchase servers, register the domain, handle the filing and run the project. We’re still evaluating this option.</span></p>
+        </div>
+      </details>
+      <details id="questions">
+        <summary><span lang="zh">我们正在思考的五个问题</span><span lang="en">Five questions we’re exploring</span></summary>
+        <ol class="detail">
+          <li><span lang="zh">DKU Online 能帮昆杜同学解决哪些日常难题？</span><span lang="en">What everyday problems could DKU Online solve for students?</span></li>
+          <li><span lang="zh">什么会让同学愿意第一次打开 DKU Online？</span><span lang="en">What would prompt someone to try DKU Online for the first time?</span></li>
+          <li><span lang="zh">第一次体验之后，什么会让大家愿意常回来？</span><span lang="en">What would bring students back after that first visit?</span></li>
+          <li><span lang="zh">上线后，怎样才能持续、稳定地提供可靠又有用的内容？</span><span lang="en">How can we keep a steady flow of useful, trustworthy content after launch?</span></li>
+          <li><span lang="zh">现有的校园平台和社交软件还难以满足哪些需求？我们能提供怎样的功能和体验？</span><span lang="en">Which needs do campus platforms and social apps still leave unmet? What could we build to meet them?</span></li>
+        </ol>
+      </details>
+      <details id="vision">
+        <summary><span lang="zh">终极目标</span><span lang="en">Our ultimate goal</span></summary>
+        <div class="detail" lang="en">
+          <p>Starting at DKU, we want to build a social metaverse that connects every university in the world. Students would recreate their own campuses in 3D so that peers anywhere could attend open lectures and find projects they’d otherwise never hear about.</p>
+          <p>Imagine a student photography exhibition opening at every university on the same day. You could hang a photo in the atrium of DKU’s Academic Building, follow the exhibition across continents and meet the photographers in the very places they captured.</p>
+        </div>
+        <div class="detail" lang="zh">
+          <p>我们想从昆杜出发，打造一个由大学生共建、连接全球所有大学的社交元宇宙平台。各校学生亲手搭建自己的 3D 校园，把原本只在校内流转的公开课和项目招募信息分享给世界各地的同学，打破校际信息壁垒。</p>
+          <p>想象一场在全球所有大学同时开幕的学生摄影展。你可以把作品挂在昆杜的 AB 中庭，沿着同一条展线走过不同大洲的校园，在一张照片的取景地，遇见拍下它的人。</p>
+        </div>
+      </details>
+      <p class="invitation"><span lang="zh">同学们的反馈让我们对这个项目很有信心。欢迎来聊聊你在昆杜遇到的问题，或是你想一起做的事。</span><span lang="en">The feedback we’ve heard from students so far is encouraging. We’d love to hear what’s been difficult for you at DKU or what you’d like to build together.</span></p>
+      <button class="join" type="button" aria-haspopup="dialog" aria-controls="contact"><span lang="zh">加入我们</span><span lang="en">Join us</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 13.5 13 3M3 3h10v10"/></svg></button>
+    </div>
+  </section>
+  <section id="tablet" aria-labelledby="tablet-heading">
+    <div class="tablet-intro">
+      <h2 id="tablet-heading">DKU OS</h2>
+      <p><span lang="en">Open the tablet in the AB atrium. Find the photo walk in Events, then check the campus map for the meeting point.</span><span lang="zh">在 AB 中庭打开平板，选中傍晚的摄影活动，再到校园地图上找集合地点。</span></p>
+      <button id="play-demo" class="movie-link" type="button" aria-haspopup="dialog" aria-controls="film">
+        <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 4.5c0-1.1.88-1.5 1.78-1l13.1 7.55c.8.46.8 1.44 0 1.9L7.38 20.5c-.89.51-1.78.09-1.78-1z"/></svg></span>
+        <span lang="zh">观看演示</span><span lang="en">Watch demo</span><time datetime="PT30S">00:30</time>
+      </button>
+      <p id="tablet-hint"><span lang="en">Select an app icon to preview its screen.</span><span lang="zh">点击平板上的图标，预览应用界面。</span></p>
+    </div>
+    <div id="device">
+      <img id="tablet-home" loading="lazy" fetchpriority="low" alt="DKU OS home screen" decoding="async">
+      <div id="app-icons" role="group" aria-label="Tablet apps" aria-describedby="tablet-hint"></div>
+    </div>
+  </section>
+  <section id="contributors" aria-labelledby="credit-heading">
+    <div class="credits">
+      <h2 id="credit-heading">Contributors</h2>
+      <ol class="people" role="list">
+        <li>
+          <div class="byline">
+            <h3>Zhen'ao Gong</h3>
+            <p class="role"><span lang="zh">项目发起人 · 核心开发</span><span lang="en">Founder & core developer</span></p>
+          </div>
+          <p class="bio"><span lang="zh">Zhen'ao 发起了 DKU Online。凭借扎实的数学功底和编程经验，他带领团队用代码还原校园的空间布局，让人打开浏览器就能逛昆杜。</span><span lang="en">Zhen'ao founded DKU Online. His background in mathematics and programming helped the team recreate the campus at scale in a web browser.</span></p>
+        </li>
+        <li>
+          <div class="byline">
+            <h3>Yunhang Li</h3>
+            <p class="role"><span lang="zh">游戏开发与交互设计</span><span lang="en">Game design & development</span></p>
+          </div>
+          <p class="bio"><span lang="zh">Yunhang 设计并制作过多种类型的游戏。漫游时一步迈多远，转身时镜头跟得多快，都要经过反复试玩和调试。</span><span lang="en">Yunhang has designed and built games across several genres. That experience shapes how it feels to walk around DKU, right down to how the camera follows a turn.</span></p>
+        </li>
+        <li>
+          <div class="byline">
+            <h3>Peiyuan Yin</h3>
+            <p class="role"><span lang="zh">校园推广与合作</span><span lang="en">Outreach & partnerships</span></p>
+          </div>
+          <p class="bio"><span lang="zh">Peiyuan 有丰富的校园活动经验，擅长为团队和学生社团牵线。他邀请同学体验 DKU Online，再把大家的建议带回团队。</span><span lang="en">Peiyuan draws on experience with campus events to introduce DKU Online to student groups. He invites classmates to try it and brings their feedback to the team.</span></p>
+        </li>
+        <li>
+          <div class="byline">
+            <h3>Xin Wang</h3>
+            <p class="role"><span lang="zh">建筑与场景建模</span><span lang="en">Architectural 3D modeling</span></p>
+          </div>
+          <p class="bio"><span lang="zh">从南门塔身向上收拢的弧线，到湖心亭的 Y 形立柱，Xin 对照实景反复调整模型的比例和轮廓，让人一眼就能认出昆杜。</span><span lang="en">Xin models the landmarks that make DKU recognizable, studying the way the South Gate tower tapers and the Y-shaped columns branch out under the pavilion roof.</span></p>
+        </li>
+        <li>
+          <div class="byline">
+            <h3>Yuanhao Ge</h3>
+            <p class="role"><span lang="zh">实地数据采集与核验</span><span lang="en">Field data & verification</span></p>
+          </div>
+          <p class="bio"><span lang="zh">教学楼的入口朝哪边，湖边的小路在哪儿分岔？Yuanhao 实地走访，记录地图上看不清的细节，供建模团队逐一核对。</span><span lang="en">Which way does an entrance face? Where does the lakeside path fork? Yuanhao walks the campus to record the details that maps leave out and the modeling team needs.</span></p>
+        </li>
+        <li>
+          <div class="byline">
+            <h3>Jiale Zhang</h3>
+            <p class="role"><span lang="zh">无人机工程与航拍</span><span lang="en">Drone engineering & aerial imaging</span></p>
+          </div>
+          <p class="bio"><span lang="zh">Jiale 负责规划飞行路线和拍摄角度，用无人机采集校园全景影像。团队据此核对楼宇之间的距离，描出湖岸线的走向。</span><span lang="en">Jiale plans drone flights and camera angles to capture the campus from above. The team uses the aerial images to check distances between buildings and trace the shoreline.</span></p>
+        </li>
+      </ol>
+    </div>
+    <footer>
+      <p><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="-16 -3 108 106"><g transform="scale(.167785235) translate(-136 -64)">
+  <g class="sail">
+    <path fill="#052e91" d="M350 436Q416 550 431 655L475 655Q438 532 350 436Z"/>
+    <path fill="#19bff2" d="M390 243C407 378 487 549 584 660Q527 656 474 655Q441 550 358 456L348 435Q386 341 390 243Z"/>
+  </g>
+  <path class="spire" fill="#052e91" d="M136 660Q210 655 280 655C302 578 324 503 350 436C374 378 395 293 391 245L382 79C381 59 355 59 354 79C350 183 346 275 316 370C277 465 211 578 136 660Z"/>
+</g></svg><span lang="zh">DKU Online 由昆杜学生制作</span><span lang="en">DKU Online is a student project at Duke Kunshan University.</span></p>
+      <a id="toplink" href="#home" aria-label="Back to top">
+        <span lang="zh">回到顶部</span><span lang="en">Back to top</span>
+        <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M10 21V2M2 10l8-8 8 8"/></svg>
+      </a>
+    </footer>
+  </section>
+</main>
+<dialog id="app-viewer" aria-labelledby="app-name">
+  <div class="app-cap">
+    <button type="button" id="close-app" autofocus>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+      <span lang="zh">应用</span><span lang="en">Apps</span>
+    </button>
+    <h3 id="app-name"></h3>
+    <span><span lang="zh">预览</span><span lang="en">Preview</span></span>
+  </div>
+  <div class="app-picture"><img id="app-shot" alt=""></div>
+  <p class="app-foot"><span lang="en">In-game screenshot with sample data</span><span lang="zh">游戏实机截图，含示例数据</span></p>
+</dialog>
+<dialog id="contact" aria-labelledby="join-title" aria-describedby="join-welcome contact-name">
+  <div class="contact-body">
+    <button id="close-contact" type="button" aria-label="Close" autofocus>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+    </button>
+    <div class="join-heading"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="-16 -3 108 106"><g transform="scale(.167785235) translate(-136 -64)">
+  <g class="sail">
+    <path fill="#052e91" d="M350 436Q416 550 431 655L475 655Q438 532 350 436Z"/>
+    <path fill="#19bff2" d="M390 243C407 378 487 549 584 660Q527 656 474 655Q441 550 358 456L348 435Q386 341 390 243Z"/>
+  </g>
+  <path class="spire" fill="#052e91" d="M136 660Q210 655 280 655C302 578 324 503 350 436C374 378 395 293 391 245L382 79C381 59 355 59 354 79C350 183 346 275 316 370C277 465 211 578 136 660Z"/>
+</g></svg><h2 id="join-title"><span lang="zh">加入我们</span><span lang="en">Join us</span></h2></div>
+    <div id="join-welcome">
+      <p lang="en">Have an idea for DKU Online? We’d love to build it with you.</p>
+      <p lang="zh">如果你有想法，也愿意动手试试，我们很想认识你。</p>
+      <p lang="en">We welcome students of all majors, class years and cultural backgrounds. You can join at any skill level, even if this is your first project. You might start by mapping a shortcut you take to class or helping your club share its next event.</p>
+      <p lang="zh">我们欢迎不同专业、年级和文化背景的同学加入。无论你擅长什么，哪怕是第一次做项目，都可以从熟悉的事开始。比如，把上课常走的近路标在地图上，或是帮社团把下一场活动介绍给更多同学。</p>
+    </div>
+    <p id="contact-name"><span lang="en">Tell </span><span lang="zh">联系 </span><strong>Peiyuan Yin</strong><span lang="en"> what you’d like to try.</span><span lang="zh">，聊聊你想做的事。</span></p>
+    <dl>
+      <div><dt><span lang="zh">微信</span><span lang="en">WeChat</span></dt>
+        <dd><span id="wechat" dir="ltr">13951281816</span>
+          <button class="copy" type="button" data-copy="wechat" aria-label="Copy WeChat ID"><span lang="zh">复制</span><span lang="en">Copy</span></button>
+        </dd>
+      </div>
+      <div><dt><span lang="zh">邮箱</span><span lang="en">Email</span></dt>
+        <dd><a id="email" href="mailto:py73@duke.edu">py73@duke.edu</a>
+          <button class="copy" type="button" data-copy="email" aria-label="Copy email address"><span lang="zh">复制</span><span lang="en">Copy</span></button>
+        </dd>
+      </div>
+    </dl>
+    <p id="copy-note" role="status" aria-live="polite"></p>
+  </div>
+</dialog>
+<dialog id="film" aria-label="DKU Online campus film">
+  <canvas id="film-fill" width="48" height="27" aria-hidden="true"></canvas>
+  <video id="reel" controls playsinline preload="none" data-poster="assets/film/poster.jpg?v=1a1734fbfb" aria-label="From the South Gate to the Water Pavilion at night"></video>
+  <button type="button" id="dismiss" autofocus aria-label="Close film"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg></button>
+</dialog>
+<script>
+'use strict'
+const find = id => document.getElementById(id)
+const root=document.documentElement, site=find('site'), gate=find('gate'), entry=find('entry')
+const lang=find('language'), film=find('film'), player=find('reel'), watch=find('watch')
+const portrait=matchMedia('(max-aspect-ratio:1/1)'), quiet=matchMedia('(prefers-reduced-motion:reduce)')
+const image = src => new Promise((resolve, reject) => {
+  const img=new Image()
+  img.onload=()=>resolve(img)
+  img.onerror=()=>reject(new Error('Unable to load the campus scene'))
+  img.src=src
+})
+// Only the small rectangle around the three rendered flags is redrawn.
+// Both camera angles use the same six-second cloth cycle.
+const surface=gate.getContext('2d',{alpha:false})
+let cameraId=0, scene=null, last=-1, raf=0, inView=true
+function wave(time){
+  if (!scene) return
+  const {fps,frames,col,row,w,h,x,y,tiles}=scene
+  const n=Math.floor(time*fps/1000)%frames
+  if (n!==last) {
+    const sheet=tiles[Math.floor(n/(row*col))]
+    surface.drawImage(sheet,n%col*w,Math.floor(n/col)%row*h,w,h,x,y,w,h)
+    last=n
+  }
+  raf=requestAnimationFrame(wave)
+}
+function syncWave(){
+  cancelAnimationFrame(raf)
+  if(scene && !document.hidden && inView && !film.open) raf=requestAnimationFrame(wave)
+}
+async function compose(){
+  const id=++cameraId, spec=portrait.matches?media.tall:media.wide
+  let base
+  try {
+    base=await image(spec.land)
+  } catch {
+    // A static South Gate frame still works if the campus artwork is unavailable.
+    if(id!==cameraId)return
+    try { base=await image(campusPoster) } catch { return }
+  }
+  if(id!==cameraId)return
+  scene=null; last=-1
+  gate.width=base.naturalWidth; gate.height=base.naturalHeight
+  surface.drawImage(base,0,0)
+  gate.style.visibility='visible'
+  if(gate.width!==spec.W||gate.height!==spec.H)return
+  // The page becomes usable as soon as the backdrop and opening are ready.
+  // Fetch the flag frames independently so a weak connection cannot block entry.
+  Promise.all(spec.tiles.map(image)).then(tiles=>{
+    if(id!==cameraId)return
+    scene={...spec,tiles}
+    syncWave()
+  }).catch(()=>{ /* Keep the still South Gate view. */ })
+}
+if('IntersectionObserver' in window) new IntersectionObserver(([e])=>{
+  inView=e.isIntersecting
+  syncWave()
+}).observe(gate)
+portrait.addEventListener('change',compose)
+const ease='cubic-bezier(.22,.74,.2,1)'
+let animations=[], run=0
+function perform(element,keyframes,delay,duration,easing=ease){
+  const anim=element.animate(keyframes,{delay,duration,easing,fill:'both'})
+  animations.push(anim)
+  if(document.hidden) anim.pause()
+  return anim.finished
+}
+function cancelAll(){
+  for (const anim of animations) anim.cancel()
+  animations=[]
+}
+function finishOpening(){
+  entry.hidden=true
+  site.inert=false
+  root.classList.remove('opening')
+  document.querySelector('meta[name=theme-color]').content='#17385a'
+  cancelAll()
+}
+async function introduce(ready){
+  const current=++run
+  cancelAll()
+  site.inert=true
+  root.classList.add('opening')
+  entry.hidden=false
+  entry.classList.add('running')
+  window.scrollTo(0,0)
+  const logo=entry.querySelector('svg')
+  const blade=logo.querySelector('.spire'), fold=logo.querySelector('.sail')
+  const letters=Array.from(logo.querySelectorAll('.word path'))
+  try{
+    if(quiet.matches){
+      perform(logo,[{opacity:0},{opacity:1}],30,850)
+    }else{
+      perform(blade,[{clipPath:'inset(100% 0 0 0) fill-box',opacity:0},{clipPath:'inset(0 0 0 0) fill-box',opacity:1}],0,760,'cubic-bezier(.4,0,.15,1)')
+      perform(fold,[{clipPath:'inset(0 0 100% 0) fill-box',opacity:0},{clipPath:'inset(0 0 0 0) fill-box',opacity:1}],360,570)
+      perform(logo,[{transform:'translateX(41.45%)'},{transform:'translateX(0%)'}],840,740,'cubic-bezier(.66,0,.19,1)')
+      letters.forEach((letter,i)=>perform(letter,[{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],1070+44*i,370))
+    }
+    // The full signature holds before we reveal the campus, even from cache.
+    await Promise.all([ready,perform(entry,[{opacity:1},{opacity:1}],0,2170)])
+    if(current!==run)return
+    if(!quiet.matches){
+      perform(gate,[{transform:'scale(1.035)'},{transform:'scale(1)'}],0,740)
+      perform(document.querySelector('.hero'),[{opacity:0,transform:'translateY('+(portrait.matches?'16px':'calc(-50% + 18px)')+')'},{opacity:1,transform:'translateY('+(portrait.matches?'0':'-50%')+')'}],110,615)
+    }
+    await perform(entry,[{opacity:1},{opacity:0}],0,740,'cubic-bezier(.52,0,.25,1)')
+  }catch(e){
+    if(current!==run)return
+  }
+  if(current===run)finishOpening()
+}
+document.addEventListener('visibilitychange',()=>{
+  for(const anim of animations){
+    if(anim.playState==='finished')continue
+    if(document.hidden)anim.pause()
+    else if(anim.playState==='paused')anim.play()
+  }
+  if(document.hidden)player.pause()
+  syncWave()
+})
+const contact=find('contact'), note=find('copy-note')
+const copyButtons=[...contact.querySelectorAll('.copy')]
+let opener=null, noteTimer
+document.querySelectorAll('.join').forEach(button=>{
+  button.addEventListener('click',()=>{
+    opener=button
+    note.textContent=''
+    root.classList.add('contact-open')
+    contact.showModal()
+  })
+})
+find('close-contact').addEventListener('click',()=>contact.close())
+contact.addEventListener('click',event=>{
+  if(event.target===contact)contact.close()
+})
+contact.addEventListener('close',()=>{
+  root.classList.remove('contact-open')
+  clearTimeout(noteTimer)
+  if(!site.inert)opener?.focus({preventScroll:true})
+})
+copyButtons.forEach(btn=>btn.addEventListener('click',async()=>{
+  const field=find(btn.dataset.copy), en=root.lang==='en'
+  let success=false
+  try{
+    await navigator.clipboard.writeText(field.textContent.trim())
+    success=true
+  }catch{
+    const range=document.createRange(),selection=window.getSelection()
+    range.selectNodeContents(field)
+    selection.removeAllRanges()
+    selection.addRange(range)
+    try{ success=document.execCommand('copy') }catch{}
+    if(success)selection.removeAllRanges()
+  }
+  const what=btn.dataset.copy==='wechat'?(en?'WeChat ID':'微信号'):(en?'Email address':'邮箱地址')
+  note.textContent=success?what+(en?' copied.':'已复制'):(en?'Select and copy the text manually.':'请选中上方文字，手动复制。')
+  clearTimeout(noteTimer)
+  noteTimer=setTimeout(()=>note.textContent='',3200)
+}))
+// The artwork and app launch areas are captured in the same viewport.
+const grid=find('app-icons'),viewer=find('app-viewer')
+const narrowTablet=matchMedia('(max-width:650px) and (orientation:portrait)')
+const english=()=>root.lang==='en'
+let tabletData,openingApp=null,appID=''
+function renderApp(id){
+  const app=tabletData.choices.find(a=>a.name===id)
+  find('app-name').textContent=app.label
+  find('app-shot').alt=english()?app.label+' preview':app.label+'界面预览'
+  find('app-shot').src=tabletData.screens[id]
+}
+function launchPreview(event){
+  const button=event.target.closest('.launch')
+  if(!button)return
+  appID=button.dataset.app
+  if(appID==='campus'){openFilm(button);return}
+  openingApp=button
+  renderApp(appID)
+  root.classList.add('app-open')
+  viewer.showModal()
+}
+grid.addEventListener('click',launchPreview)
+find('close-app').addEventListener('click',()=>viewer.close())
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()})
+viewer.addEventListener('close',()=>{
+  root.classList.remove('app-open')
+  if(!site.inert)openingApp?.focus({preventScroll:true})
+  openingApp=null
+})
+function renderTablet(){
+  const en=english(),compact=narrowTablet.matches
+  tabletData=media.tablets[(en?'en':'zh')+(compact?'-portrait':'')]
+  const home=find('tablet-home')
+  home.alt=en?'DKU OS home screen':'DKU OS 平板桌面'
+  home.src=tabletData.screens.home
+  grid.ariaLabel=en?'Tablet apps':'平板应用'
+  grid.replaceChildren()
+  function button(name,label,box,dock=false){
+    const btn=document.createElement('button')
+    btn.type='button'
+    btn.className='launch'
+    btn.dataset.app=name
+    btn.ariaLabel=label
+    btn.title=label
+    btn.setAttribute('aria-haspopup','dialog')
+    btn.setAttribute('aria-controls',name==='campus'?'film':'app-viewer')
+    if(dock&&name!=='settings')btn.tabIndex=-1
+    const [x,y,w,h]=box
+    const px=dock?(compact?1.3:.96):(compact?2.4:1.25)
+    const py=compact?1.15:1.32
+    Object.assign(btn.style,{left:(x-px)+'%',top:(y-py)+'%',width:(w+2*px)+'%',height:(h+2*py)+'%'})
+    grid.appendChild(btn)
+  }
+  for(const app of tabletData.choices)button(app.name,en?'Preview '+app.label:'预览'+app.label,app.box,app.dock)
+  button('campus',en?'Watch campus film':'观看校园短片',tabletData.put)
+  if(viewer.open){
+    renderApp(appID)
+    openingApp=grid.querySelector('[data-app="'+appID+'"]')
+  }
+}
+narrowTablet.addEventListener('change',renderTablet)
+lang.addEventListener('click',()=>{
+  const en=root.lang!=='en'
+  root.lang=en?'en':'zh-CN'
+  document.title=en?'DKU Online · DKU Student Community':'DKU Online · 昆杜线上公共数字社区'
+  document.querySelector('nav').ariaLabel=en?'Navigation':'导航'
+  lang.textContent=en?'中文':'EN'
+  renderTablet()
+  lang.ariaLabel=en?'简体中文':'English'
+  document.querySelector('.more').ariaLabel=en?'About the project':'项目介绍'
+  find('close-contact').ariaLabel=en?'Close':'关闭'
+  copyButtons[0].ariaLabel=en?'Copy WeChat ID':'复制微信号'
+  copyButtons[1].ariaLabel=en?'Copy email address':'复制邮箱'
+  find('toplink').ariaLabel=en?'Back to top':'回到顶部'
+})
+// Keep the app preview independent. Both films open in the same native player.
+const campusPoster=player.dataset.poster
+const fill=find('film-fill'),fillContext=fill.getContext('2d')
+let movieOpener=null,fillFrame=0,lastFill=-1
+// Extend the film colours into unused viewport space without cropping the video.
+function fillEdges(){
+  if(film.open&&fillContext&&player.readyState>=2){
+    fillContext.drawImage(player,0,0,fill.width,fill.height)
+  }
+}
+function followFilm(now){
+  if(!film.open)return
+  if(now-lastFill>=80){fillEdges();lastFill=now}
+  fillFrame=player.requestVideoFrameCallback(followFilm)
+}
+player.addEventListener('loadeddata',fillEdges)
+player.addEventListener('seeked',fillEdges)
+player.addEventListener('pause',fillEdges)
+if(!player.requestVideoFrameCallback)player.addEventListener('timeupdate',fillEdges)
+function openFilm(button,demo=false){
+  if(film.open)return
+  const en=english()
+  movieOpener=button
+  film.ariaLabel=demo?(en?'DKU OS demo':'DKU OS 演示'):(en?'DKU Online campus film':'DKU Online 校园短片')
+  player.ariaLabel=demo
+    ? (en?'Open DKU OS in the AB atrium, check Settings, choose a photo walk in Events and find the meeting point on Campus Map.':'在 AB 中庭打开 DKU OS，查看设置、选择摄影活动，再到地图上找集合地点。')
+    : (en?'From the South Gate to the Water Pavilion at night':'从南门到月下的湖心亭，昆杜校园短片')
+  find('dismiss').ariaLabel=en?'Close video':'关闭视频'
+  // Select a recording only when opening. Rotating a phone must not restart it.
+  const tall=demo&&innerHeight>innerWidth
+  const demoKey=(en?'en':'zh')+(tall?'-portrait':'')
+  fill.width=tall?27:48
+  fill.height=tall?48:27
+  player.style.setProperty('--frame',tall?'9/16':'16/9')
+  player.poster=demo?(tall?media.posters.tall:media.posters.wide):campusPoster
+  player.src=demo?media.tablets[demoKey].video:media.film
+  film.showModal()
+  root.classList.add('playing')
+  syncWave()
+  if(player.requestVideoFrameCallback)fillFrame=player.requestVideoFrameCallback(followFilm)
+  player.play().catch(()=>{ /* Native play controls remain available. */ })
+}
+watch.addEventListener('click',()=>openFilm(watch))
+for(const button of document.querySelectorAll('#play-demo,nav .tablet-link')){
+  button.addEventListener('click',()=>openFilm(button,true))
+}
+find('dismiss').addEventListener('click',()=>film.close())
+film.addEventListener('click',event=>{if(event.target===film)film.close()})
+film.addEventListener('close',()=>{
+  if(film.open)return
+  player.cancelVideoFrameCallback?.(fillFrame)
+  lastFill=-1
+  player.pause()
+  player.removeAttribute('src')
+  player.load()
+  root.classList.remove('playing')
+  syncWave()
+  if(!site.inert)movieOpener?.focus({preventScroll:true})
+  movieOpener=null
+})
+player.addEventListener('ended',()=>{if(film.open)film.close()})
+addEventListener('pagehide',()=>{
+  if(film.open)film.close()
+  if(contact.open)contact.close()
+  if(viewer.open)viewer.close()
+  cancelAnimationFrame(raf)
+  ++run
+  cancelAll()
+  entry.classList.remove('running')
+  root.classList.add('opening')
+  entry.hidden=false
+  site.inert=true
+})
+addEventListener('pageshow',event=>{
+  if(event.persisted){ syncWave();introduce(Promise.resolve()) }
+})
+// Media captured from the V117 web campus.
+const media={"tablets":{"en":{"device":{"x":29,"y":21,"width":1102,"height":798},"glass":{"x":52.9375,"y":44.9375,"width":1054.125,"height":750.125},"choices":[{"name":"map","label":"Campus Map","dock":false,"box":[10.45,13.338,7.766,11.539],"icon":[11.272,13.338,6.121,8.453]},{"name":"explore","label":"Explore","dock":false,"box":[23.161,13.338,6.121,11.539],"icon":[23.161,13.338,6.121,8.453]},{"name":"messages","label":"Messages","dock":false,"box":[35.05,13.338,6.121,11.539],"icon":[35.05,13.338,6.121,8.453]},{"name":"calendar","label":"Calendar","dock":false,"box":[46.939,13.338,6.121,11.539],"icon":[46.939,13.338,6.121,8.453]},{"name":"events","label":"Events","dock":false,"box":[58.828,13.338,6.121,11.539],"icon":[58.828,13.338,6.121,8.453]},{"name":"projects","label":"Projects","dock":false,"box":[70.717,13.338,6.121,11.539],"icon":[70.717,13.338,6.121,8.453]},{"name":"professors","label":"Professors","dock":false,"box":[82.471,13.338,6.39,11.539],"icon":[82.605,13.338,6.121,8.453]},{"name":"services","label":"Services","dock":false,"box":[11.272,30.046,6.121,11.539],"icon":[11.272,30.046,6.121,8.453]},{"name":"market","label":"Market","dock":false,"box":[23.161,30.046,6.121,11.539],"icon":[23.161,30.046,6.121,8.453]},{"name":"clubs","label":"Clubs","dock":false,"box":[35.05,30.046,6.121,11.539],"icon":[35.05,30.046,6.121,8.453]},{"name":"journal","label":"Journal","dock":false,"box":[46.939,30.046,6.121,11.539],"icon":[46.939,30.046,6.121,8.453]},{"name":"guides","label":"Guides","dock":false,"box":[58.828,30.046,6.121,11.539],"icon":[58.828,30.046,6.121,8.453]},{"name":"profile","label":"Profile","dock":false,"box":[70.717,30.046,6.121,11.539],"icon":[70.717,30.046,6.121,8.453]},{"name":"studio","label":"Studio","dock":false,"box":[82.605,30.046,6.121,11.539],"icon":[82.605,30.046,6.121,8.453]},{"name":"map","label":"Campus Map","dock":true,"box":[26.645,82.981,5.738,7.924],"icon":[26.645,82.981,5.738,7.924]},{"name":"explore","label":"Explore","dock":true,"box":[34.449,82.981,5.738,7.924],"icon":[34.449,82.981,5.738,7.924]},{"name":"messages","label":"Messages","dock":true,"box":[42.253,82.981,5.738,7.924],"icon":[42.253,82.981,5.738,7.924]},{"name":"calendar","label":"Calendar","dock":true,"box":[50.057,82.981,5.738,7.924],"icon":[50.057,82.981,5.738,7.924]},{"name":"studio","label":"Studio","dock":true,"box":[57.861,82.981,5.738,7.924],"icon":[57.861,82.981,5.738,7.924]},{"name":"settings","label":"Settings","dock":true,"box":[67.616,82.981,5.738,7.924],"icon":[67.616,82.981,5.738,7.924]}],"put":[87.381,3.724,8.343,3.25],"home":[2.172,94.369,95.656,2.632],"text":"4:03 PM\nSat, Dec 26\nDKU OS\nCampus","screens":{"home":"assets/tablet/en-home.webp?v=ce67f61d4c","map":"assets/tablet/en-map.webp?v=21d6b780d7","explore":"assets/tablet/en-explore.webp?v=e3d06e9e4b","messages":"assets/tablet/en-messages.webp?v=cd780bf169","calendar":"assets/tablet/en-calendar.webp?v=270d17a651","events":"assets/tablet/en-events.webp?v=d062e880aa","projects":"assets/tablet/en-projects.webp?v=23e1b79c6b","professors":"assets/tablet/en-professors.webp?v=132bae81d9","services":"assets/tablet/en-services.webp?v=d3ea8b153f","market":"assets/tablet/en-market.webp?v=db0848e10d","clubs":"assets/tablet/en-clubs.webp?v=ab85337ca7","journal":"assets/tablet/en-journal.webp?v=0ecfb3912d","guides":"assets/tablet/en-guides.webp?v=9e2e7a66d4","profile":"assets/tablet/en-profile.webp?v=28da42ab9b","studio":"assets/tablet/en-studio.webp?v=db66614038","settings":"assets/tablet/en-settings.webp?v=250cf62e0b"},"video":"assets/film/en.mp4?v=970456979c"},"en-portrait":{"device":{"x":12,"y":19,"width":456,"height":722},"glass":{"x":26,"y":33,"width":428,"height":694},"choices":[{"name":"map","label":"Campus Map","dock":false,"box":[9.193,11.55,15.437,9.979],"icon":[11.28,11.55,11.263,7.113]},{"name":"explore","label":"Explore","dock":false,"box":[33.337,11.55,11.263,9.979],"icon":[33.337,11.55,11.263,7.113]},{"name":"messages","label":"Messages","dock":false,"box":[55.078,11.55,11.9,9.979],"icon":[55.397,11.55,11.263,7.113]},{"name":"calendar","label":"Calendar","dock":false,"box":[77.453,11.55,11.263,9.979],"icon":[77.453,11.55,11.263,7.113]},{"name":"events","label":"Events","dock":false,"box":[11.28,24.411,11.263,9.979],"icon":[11.28,24.411,11.263,7.113]},{"name":"projects","label":"Projects","dock":false,"box":[33.337,24.411,11.263,9.979],"icon":[33.337,24.411,11.263,7.113]},{"name":"professors","label":"Professors","dock":false,"box":[54.643,24.411,12.767,9.979],"icon":[55.393,24.411,11.263,7.113]},{"name":"services","label":"Services","dock":false,"box":[77.453,24.411,11.263,9.979],"icon":[77.453,24.411,11.263,7.113]},{"name":"market","label":"Market","dock":false,"box":[11.28,37.273,11.263,9.979],"icon":[11.28,37.273,11.263,7.113]},{"name":"clubs","label":"Clubs","dock":false,"box":[33.337,37.273,11.263,9.979],"icon":[33.337,37.273,11.263,7.113]},{"name":"journal","label":"Journal","dock":false,"box":[55.397,37.273,11.263,9.979],"icon":[55.397,37.273,11.263,7.113]},{"name":"guides","label":"Guides","dock":false,"box":[77.453,37.273,11.263,9.979],"icon":[77.453,37.273,11.263,7.113]},{"name":"profile","label":"Profile","dock":false,"box":[11.28,50.134,11.263,9.979],"icon":[11.28,50.134,11.263,7.113]},{"name":"studio","label":"Studio","dock":false,"box":[33.337,50.134,11.263,9.979],"icon":[33.337,50.134,11.263,7.113]},{"name":"map","label":"Campus Map","dock":true,"box":[19.451,87.76,7.508,4.742],"icon":[19.451,87.76,7.508,4.742]},{"name":"explore","label":"Explore","dock":true,"box":[29.658,87.76,7.508,4.742],"icon":[29.658,87.76,7.508,4.742]},{"name":"messages","label":"Messages","dock":true,"box":[39.866,87.76,7.508,4.742],"icon":[39.866,87.76,7.508,4.742]},{"name":"calendar","label":"Calendar","dock":true,"box":[50.074,87.76,7.508,4.742],"icon":[50.074,87.76,7.508,4.742]},{"name":"studio","label":"Studio","dock":true,"box":[60.281,87.76,7.508,4.742],"icon":[60.281,87.76,7.508,4.742]},{"name":"settings","label":"Settings","dock":true,"box":[73.042,87.76,7.508,4.742],"icon":[73.042,87.76,7.508,4.742]}],"put":[77.046,2.61,17.821,3.463],"home":[3.07,95.371,93.86,2.69],"text":"4:03 PM\nSat, Dec 26\nDKU OS\nCampus","screens":{"home":"assets/tablet/en-portrait-home.webp?v=76b2d5aceb","map":"assets/tablet/en-portrait-map.webp?v=882c77b286","explore":"assets/tablet/en-portrait-explore.webp?v=e329754997","messages":"assets/tablet/en-portrait-messages.webp?v=03043c5a78","calendar":"assets/tablet/en-portrait-calendar.webp?v=8a4173d3a8","events":"assets/tablet/en-portrait-events.webp?v=ee0c7b3062","projects":"assets/tablet/en-portrait-projects.webp?v=42585cb131","professors":"assets/tablet/en-portrait-professors.webp?v=67c33fa531","services":"assets/tablet/en-portrait-services.webp?v=1d6bad25e7","market":"assets/tablet/en-portrait-market.webp?v=e1baa60187","clubs":"assets/tablet/en-portrait-clubs.webp?v=c3b246c930","journal":"assets/tablet/en-portrait-journal.webp?v=b79c3c80f1","guides":"assets/tablet/en-portrait-guides.webp?v=522c9bba90","profile":"assets/tablet/en-portrait-profile.webp?v=21736f4474","studio":"assets/tablet/en-portrait-studio.webp?v=18b149528b","settings":"assets/tablet/en-portrait-settings.webp?v=85710b6bd1"},"video":"assets/film/en-portrait.mp4?v=cac1516925"},"zh":{"device":{"x":29,"y":21,"width":1102,"height":798},"glass":{"x":52.9375,"y":44.9375,"width":1054.125,"height":750.125},"choices":[{"name":"map","label":"\u6821\u56ed\u5730\u56fe","dock":false,"box":[11.272,13.338,6.121,11.539],"icon":[11.272,13.338,6.121,8.453]},{"name":"explore","label":"\u53d1\u73b0","dock":false,"box":[23.161,13.338,6.121,11.539],"icon":[23.161,13.338,6.121,8.453]},{"name":"messages","label":"\u6d88\u606f","dock":false,"box":[35.05,13.338,6.121,11.539],"icon":[35.05,13.338,6.121,8.453]},{"name":"calendar","label":"\u65e5\u5386","dock":false,"box":[46.939,13.338,6.121,11.539],"icon":[46.939,13.338,6.121,8.453]},{"name":"events","label":"\u6d3b\u52a8","dock":false,"box":[58.828,13.338,6.121,11.539],"icon":[58.828,13.338,6.121,8.453]},{"name":"projects","label":"\u9879\u76ee","dock":false,"box":[70.717,13.338,6.121,11.539],"icon":[70.717,13.338,6.121,8.453]},{"name":"professors","label":"\u6559\u5e08","dock":false,"box":[82.605,13.338,6.121,11.539],"icon":[82.605,13.338,6.121,8.453]},{"name":"services","label":"\u6821\u56ed\u670d\u52a1","dock":false,"box":[11.272,30.046,6.121,11.539],"icon":[11.272,30.046,6.121,8.453]},{"name":"market","label":"\u6821\u56ed\u96c6\u5e02","dock":false,"box":[23.161,30.046,6.121,11.539],"icon":[23.161,30.046,6.121,8.453]},{"name":"clubs","label":"\u793e\u56e2","dock":false,"box":[35.05,30.046,6.121,11.539],"icon":[35.05,30.046,6.121,8.453]},{"name":"journal","label":"\u6821\u56ed\u65e5\u5fd7","dock":false,"box":[46.939,30.046,6.121,11.539],"icon":[46.939,30.046,6.121,8.453]},{"name":"guides","label":"\u5411\u5bfc","dock":false,"box":[58.828,30.046,6.121,11.539],"icon":[58.828,30.046,6.121,8.453]},{"name":"profile","label":"\u4e2a\u4eba\u8d44\u6599","dock":false,"box":[70.717,30.046,6.121,11.539],"icon":[70.717,30.046,6.121,8.453]},{"name":"studio","label":"\u6444\u5f71\u5ba4","dock":false,"box":[82.605,30.046,6.121,11.539],"icon":[82.605,30.046,6.121,8.453]},{"name":"map","label":"\u6821\u56ed\u5730\u56fe","dock":true,"box":[26.645,82.981,5.738,7.924],"icon":[26.645,82.981,5.738,7.924]},{"name":"explore","label":"\u53d1\u73b0","dock":true,"box":[34.449,82.981,5.738,7.924],"icon":[34.449,82.981,5.738,7.924]},{"name":"messages","label":"\u6d88\u606f","dock":true,"box":[42.253,82.981,5.738,7.924],"icon":[42.253,82.981,5.738,7.924]},{"name":"calendar","label":"\u65e5\u5386","dock":true,"box":[50.057,82.981,5.738,7.924],"icon":[50.057,82.981,5.738,7.924]},{"name":"studio","label":"\u6444\u5f71\u5ba4","dock":true,"box":[57.861,82.981,5.738,7.924],"icon":[57.861,82.981,5.738,7.924]},{"name":"settings","label":"\u8bbe\u7f6e","dock":true,"box":[67.616,82.981,5.738,7.924],"icon":[67.616,82.981,5.738,7.924]}],"put":[89.689,3.724,6.034,3.25],"home":[2.172,94.369,95.656,2.632],"text":"16:03\n12\u670826\u65e5\u5468\u516d\nDKU OS\n\u6821\u56ed","screens":{"home":"assets/tablet/zh-home.webp?v=1584e9ff59","map":"assets/tablet/zh-map.webp?v=fb8816ba87","explore":"assets/tablet/zh-explore.webp?v=e5b9faf248","messages":"assets/tablet/zh-messages.webp?v=d3eae94968","calendar":"assets/tablet/zh-calendar.webp?v=e7a82b367e","events":"assets/tablet/zh-events.webp?v=9decd86ae1","projects":"assets/tablet/zh-projects.webp?v=cf421e2e38","professors":"assets/tablet/zh-professors.webp?v=4b98c9a9a2","services":"assets/tablet/zh-services.webp?v=b289dfe2d6","market":"assets/tablet/zh-market.webp?v=8f50897aeb","clubs":"assets/tablet/zh-clubs.webp?v=1af840e0c9","journal":"assets/tablet/zh-journal.webp?v=e91c43adc7","guides":"assets/tablet/zh-guides.webp?v=37ae93e7c6","profile":"assets/tablet/zh-profile.webp?v=b358d23cb6","studio":"assets/tablet/zh-studio.webp?v=e14f2e8220","settings":"assets/tablet/zh-settings.webp?v=c8854ac038"},"video":"assets/film/zh.mp4?v=bbc324cd1b"},"zh-portrait":{"device":{"x":12,"y":19,"width":456,"height":722},"glass":{"x":26,"y":33,"width":428,"height":694},"choices":[{"name":"map","label":"\u6821\u56ed\u5730\u56fe","dock":false,"box":[11.28,11.55,11.263,9.979],"icon":[11.28,11.55,11.263,7.113]},{"name":"explore","label":"\u53d1\u73b0","dock":false,"box":[33.337,11.55,11.263,9.979],"icon":[33.337,11.55,11.263,7.113]},{"name":"messages","label":"\u6d88\u606f","dock":false,"box":[55.397,11.55,11.263,9.979],"icon":[55.397,11.55,11.263,7.113]},{"name":"calendar","label":"\u65e5\u5386","dock":false,"box":[77.453,11.55,11.263,9.979],"icon":[77.453,11.55,11.263,7.113]},{"name":"events","label":"\u6d3b\u52a8","dock":false,"box":[11.28,24.411,11.263,9.979],"icon":[11.28,24.411,11.263,7.113]},{"name":"projects","label":"\u9879\u76ee","dock":false,"box":[33.337,24.411,11.263,9.979],"icon":[33.337,24.411,11.263,7.113]},{"name":"professors","label":"\u6559\u5e08","dock":false,"box":[55.397,24.411,11.263,9.979],"icon":[55.397,24.411,11.263,7.113]},{"name":"services","label":"\u6821\u56ed\u670d\u52a1","dock":false,"box":[77.453,24.411,11.263,9.979],"icon":[77.453,24.411,11.263,7.113]},{"name":"market","label":"\u6821\u56ed\u96c6\u5e02","dock":false,"box":[11.28,37.273,11.263,9.979],"icon":[11.28,37.273,11.263,7.113]},{"name":"clubs","label":"\u793e\u56e2","dock":false,"box":[33.337,37.273,11.263,9.979],"icon":[33.337,37.273,11.263,7.113]},{"name":"journal","label":"\u6821\u56ed\u65e5\u5fd7","dock":false,"box":[55.397,37.273,11.263,9.979],"icon":[55.397,37.273,11.263,7.113]},{"name":"guides","label":"\u5411\u5bfc","dock":false,"box":[77.453,37.273,11.263,9.979],"icon":[77.453,37.273,11.263,7.113]},{"name":"profile","label":"\u4e2a\u4eba\u8d44\u6599","dock":false,"box":[11.28,50.134,11.263,9.979],"icon":[11.28,50.134,11.263,7.113]},{"name":"studio","label":"\u6444\u5f71\u5ba4","dock":false,"box":[33.337,50.134,11.263,9.979],"icon":[33.337,50.134,11.263,7.113]},{"name":"map","label":"\u6821\u56ed\u5730\u56fe","dock":true,"box":[19.451,87.76,7.508,4.742],"icon":[19.451,87.76,7.508,4.742]},{"name":"explore","label":"\u53d1\u73b0","dock":true,"box":[29.658,87.76,7.508,4.742],"icon":[29.658,87.76,7.508,4.742]},{"name":"messages","label":"\u6d88\u606f","dock":true,"box":[39.866,87.76,7.508,4.742],"icon":[39.866,87.76,7.508,4.742]},{"name":"calendar","label":"\u65e5\u5386","dock":true,"box":[50.074,87.76,7.508,4.742],"icon":[50.074,87.76,7.508,4.742]},{"name":"studio","label":"\u6444\u5f71\u5ba4","dock":true,"box":[60.281,87.76,7.508,4.742],"icon":[60.281,87.76,7.508,4.742]},{"name":"settings","label":"\u8bbe\u7f6e","dock":true,"box":[73.042,87.76,7.508,4.742],"icon":[73.042,87.76,7.508,4.742]}],"put":[82.367,2.61,12.5,3.463],"home":[3.07,95.371,93.86,2.69],"text":"16:03\n12\u670826\u65e5\u5468\u516d\nDKU OS\n\u6821\u56ed","screens":{"home":"assets/tablet/zh-portrait-home.webp?v=988c18f77d","map":"assets/tablet/zh-portrait-map.webp?v=e43740bb67","explore":"assets/tablet/zh-portrait-explore.webp?v=5566a688f3","messages":"assets/tablet/zh-portrait-messages.webp?v=9f002e9c06","calendar":"assets/tablet/zh-portrait-calendar.webp?v=791c30844d","events":"assets/tablet/zh-portrait-events.webp?v=e6a78c5e63","projects":"assets/tablet/zh-portrait-projects.webp?v=0afbc5d5cc","professors":"assets/tablet/zh-portrait-professors.webp?v=d03d75b24d","services":"assets/tablet/zh-portrait-services.webp?v=f27375bc0d","market":"assets/tablet/zh-portrait-market.webp?v=4d64962c62","clubs":"assets/tablet/zh-portrait-clubs.webp?v=a6ea4529ce","journal":"assets/tablet/zh-portrait-journal.webp?v=39ef8a9109","guides":"assets/tablet/zh-portrait-guides.webp?v=13238e1246","profile":"assets/tablet/zh-portrait-profile.webp?v=35dccc0a23","studio":"assets/tablet/zh-portrait-studio.webp?v=1155b1a967","settings":"assets/tablet/zh-portrait-settings.webp?v=ae9b33cc14"},"video":"assets/film/zh-portrait.mp4?v=589aa39172"}},"posters":{"wide":"assets/film/ab-wide.jpg?v=3943f888d6","tall":"assets/film/ab-tall.jpg?v=d93d64d452"},"wide":{"W":2048,"H":1152,"x":1444,"y":388,"w":448,"h":184,"col":6,"row":10,"fps":30,"frames":180,"land":"assets/campus/land-landscape.webp?v=2da69bb203","tiles":["assets/campus/flag-landscape-0.webp?v=66a50796c5","assets/campus/flag-landscape-1.webp?v=c316b263bb","assets/campus/flag-landscape-2.webp?v=b0d730b170"]},"tall":{"W":1080,"H":2160,"x":488,"y":952,"w":528,"h":220,"col":6,"row":10,"fps":30,"frames":180,"land":"assets/campus/land-portrait.webp?v=36a36e70b8","tiles":["assets/campus/flag-portrait-0.webp?v=7296affa5f","assets/campus/flag-portrait-1.webp?v=540ed05abf","assets/campus/flag-portrait-2.webp?v=702a0974cb"]},"film":"assets/film/campus.mp4?v=375ba641bb"}
+gate.style.visibility='hidden'
+const openingTimeout=new Promise(resolve=>setTimeout(resolve,5500))
+introduce(Promise.race([compose(),openingTimeout]))
+renderTablet()
+</script>
+<!--
+Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Copyright 2017 The Spectral Project Authors (https://github.com/productiontype/Spectral)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+</body>
+</html>
