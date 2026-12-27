@@ -21,6 +21,7 @@
 <link rel="icon" href="favicon.svg?v=ccc2ff4388">
 <script>
   if ('scrollRestoration' in history) history.scrollRestoration='manual'
+  const startInChinese=new URLSearchParams(location.search).get('lang')==='zh'
   // Old bookmarks may contain a gallery state or a fragment.
   try { if(location.hash || location.search) history.replaceState(null,'',location.pathname) } catch {}
 </script>
@@ -373,6 +374,43 @@ nav #language{white-space:nowrap}
   #contact dd{font-size:18px}
   #copy-note{grid-area:4/2}
 }
+/* The first click always opens the download page, never the ZIP. */
+.hero-actions{display:flex;align-items:center;gap:clamp(23px,2.15vw,40px);margin-left:.3em;font-size:clamp(14px,1.18vw,20px)}
+.hero-actions #watch{margin:0}
+.get-web{display:inline-flex;align-items:center;justify-content:center;gap:.64em;min-height:clamp(52px,4.28vw,78px);padding:.78em 1.48em;line-height:1.2;letter-spacing:.015em;background:#fff;color:var(--blue);text-shadow:none;border-radius:4em;white-space:nowrap;transition:background .24s,color .24s}
+.get-web:focus-visible{outline-color:white}
+.get-web svg{width:1.2em;height:1.2em;transition:transform .3s var(--ease)}
+@media(hover:hover){
+  .get-web:hover{background:#e2f5ff;color:#002274}
+  .get-web:hover svg{transform:translateY(2px)}
+}
+@media(max-aspect-ratio:1/1){
+  .get-web{min-height:clamp(44px,6.45svh,58px)}
+}
+@media(max-width:600px){
+  .hero-actions{gap:clamp(14px,4vw,20px)}
+  .get-web{padding-inline:1.22em;gap:.48em}
+  #watch{gap:.68em;letter-spacing:0}
+  #watch time{display:none}
+}
+@media(max-width:420px){
+  .hero-actions,#watch{font-size:clamp(12.5px,3.55vw,14px)}
+  #watch .play,.get-web{min-height:46px}
+  #watch .play{width:46px}
+  .get-web{padding-inline:1.05em}
+  .more{width:44px;height:46px;right:3.5vw}
+}
+@media(max-width:365px){
+  .hero-actions{gap:11px;margin:0}
+  .get-web{padding-inline:.94em}
+  #watch{gap:7px}
+  #watch .play{width:40px;min-height:40px}
+  .more{right:1.4vw}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .hero-actions{gap:17px;font-size:12px}
+  .get-web{min-height:40px}
+}
 </style>
 </head>
 <body>
@@ -431,10 +469,16 @@ nav #language{white-space:nowrap}
     <div class="hero">
       <p class="kicker"><span lang="zh">由学生共建的线上公共数字社区</span><span lang="en">An online community by DKU students</span></p>
       <h1 id="headline"><span lang="zh">昆杜<span class="comma">，</span>线上见</span><span lang="en">See you online</span></h1>
-      <button id="watch" class="movie-link" type="button" aria-haspopup="dialog" aria-controls="film">
-        <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 4.5c0-1.1.88-1.5 1.78-1l13.1 7.55c.8.46.8 1.44 0 1.9L7.38 20.5c-.89.51-1.78.09-1.78-1z"/></svg></span>
-        <span lang="zh">校园短片</span><span lang="en">Campus film</span><time datetime="PT30S">00:30</time>
-      </button>
+      <div class="hero-actions">
+        <a id="get-web" class="get-web" href="download/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <span lang="en">Download</span><span lang="zh">下载体验版</span>
+        </a>
+        <button id="watch" class="movie-link" type="button" aria-haspopup="dialog" aria-controls="film">
+          <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.6 4.5c0-1.1.88-1.5 1.78-1l13.1 7.55c.8.46.8 1.44 0 1.9L7.38 20.5c-.89.51-1.78.09-1.78-1z"/></svg></span>
+          <span lang="zh">校园短片</span><span lang="en">Campus film</span><time datetime="PT30S">00:30</time>
+        </button>
+      </div>
     </div>
     <a class="more" href="#project" aria-label="About the project">
       <svg viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M12 1v26m-9-9 9 9 9-9"/></svg>
@@ -839,8 +883,10 @@ function renderTablet(){
   }
 }
 narrowTablet.addEventListener('change',renderTablet)
-lang.addEventListener('click',()=>{
-  const en=root.lang!=='en'
+const downloadPage=find('get-web')
+const downloadPath=downloadPage.getAttribute('href')+(location.protocol==='file:'&&downloadPage.getAttribute('href')==='download/'?'index.html':'')
+function setLanguage(en){
+  downloadPage.setAttribute('href',downloadPath+(en?'':'?lang=zh'))
   root.lang=en?'en':'zh-CN'
   document.title=en?'DKU Online · DKU Student Community':'DKU Online · 昆杜线上公共数字社区'
   document.querySelector('nav').ariaLabel=en?'Navigation':'导航'
@@ -852,7 +898,8 @@ lang.addEventListener('click',()=>{
   copyButtons[0].ariaLabel=en?'Copy WeChat ID':'复制微信号'
   copyButtons[1].ariaLabel=en?'Copy email address':'复制邮箱'
   find('toplink').ariaLabel=en?'Back to top':'回到顶部'
-})
+}
+lang.addEventListener('click',()=>setLanguage(!english()))
 // Keep the app preview independent. Both films open in the same native player.
 const campusPoster=player.dataset.poster
 const fill=find('film-fill'),fillContext=fill.getContext('2d')
@@ -934,7 +981,7 @@ const media={"tablets":{"en":{"device":{"x":29,"y":21,"width":1102,"height":798}
 gate.style.visibility='hidden'
 const openingTimeout=new Promise(resolve=>setTimeout(resolve,5500))
 introduce(Promise.race([compose(),openingTimeout]))
-renderTablet()
+setLanguage(!startInChinese)
 </script>
 <!--
 Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
