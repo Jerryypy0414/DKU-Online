@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8f8f5">
 <title>Download · DKU Online</title>
-<meta name="description" content="Download the single-player web edition of DKU Online and explore Duke Kunshan University in 3D on your computer.">
+<meta name="description" content="Explore Duke Kunshan University in 3D offline. Extract the ZIP and open Play.html on your computer. No installation needed.">
 <link rel="icon" href="../favicon.svg?v=ccc2ff4388">
 <link rel="canonical" href="https://jerryypy0414.github.io/DKU-Online/download/">
 <meta property="og:url" content="https://jerryypy0414.github.io/DKU-Online/download/">
 <meta property="og:title" content="Download DKU Online">
-<meta property="og:description" content="Explore the 3D campus in single-player mode on your computer.">
+<meta property="og:description" content="Play offline on your computer. Extract the ZIP and double-click Play.html.">
 <meta property="og:image" content="https://jerryypy0414.github.io/DKU-Online/assets/film/poster.jpg?v=1a1734fbfb">
 <script>
   if(new URLSearchParams(location.search).get('lang')==='zh')document.documentElement.lang='zh-CN'
@@ -20,7 +20,7 @@
 @font-face{font-family:DM;src:url(../assets/fonts/sans.ttf?v=729b366fac) format('truetype');font-display:swap}
 :root{--paper:#f8f8f5;--ink:#0b254b;--blue:#052e91;--soft:#415774;--rule:#16365b35;--side:47%;--pad:5.25vw;color:var(--ink);background:var(--paper);font:400 16px/1.55 DM,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
-body,h1,h2,p,pre{margin:0}
+body,h1,h2,p,ol{margin:0}
 body{min-height:100svh}
 button,a{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 a{text-decoration:none}
@@ -36,14 +36,14 @@ header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-
 .logo{color:white}
 .brand{width:clamp(175px,15vw,258px)}
 .brand .spire,.brand .sail path:first-child,.brand .word{fill:white}
-nav,.back,.primary,.file,.cmd,summary{display:flex;align-items:center}
+nav,.back,.primary,.file,summary{display:flex;align-items:center}
 nav{gap:2.4em;font-size:clamp(15px,1.13vw,19px)}
 nav a,nav button{display:inline-flex;align-items:center;min-height:44px;justify-content:center}
 .back{gap:.6em}
 .back svg{width:1.18em}
 #language{position:relative;font-size:.93em;min-width:44px}
 #language::before{content:"";position:absolute;left:-1.27em;height:1em;width:1px;background:currentColor;opacity:.35}
-main{margin-left:var(--side);padding:clamp(122px,calc(50svh - 220px),23svh) 6.8vw max(48px,env(safe-area-inset-bottom))}
+main{margin-left:var(--side);padding:clamp(112px,calc(50svh - 235px),22svh) 6.8vw max(48px,env(safe-area-inset-bottom))}
 .panel{max-width:550px;margin:0 auto}
 h1{color:var(--blue);font:italic 400 clamp(56px,5.8vw,105px)/1.08 Garamond,Georgia,serif;letter-spacing:-.037em;word-spacing:.035em;margin:0 0 .24em -.035em}
 .intro{font-size:clamp(17px,1.37vw,23px);line-height:1.52;letter-spacing:-.012em;text-wrap:balance;max-width:27em}
@@ -54,12 +54,18 @@ h1{color:var(--blue);font:italic 400 clamp(56px,5.8vw,105px)/1.08 Garamond,Georg
 .primary:focus-visible{outline-color:var(--blue)}
 #file-meta{font-size:clamp(14px,1.04vw,17px);line-height:1.52;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
 #file-meta span+span::before{content:"·";margin:0 .55em}
-.instructions{margin-top:clamp(38px,6svh,74px)}
+.instructions{margin-top:clamp(34px,5.1svh,68px)}
 h2{font-weight:500;font-size:clamp(21px,1.58vw,28px);letter-spacing:-.024em}
 .instructions p{color:var(--soft);font-size:clamp(15px,1.12vw,19px);line-height:1.65;text-wrap:pretty}
 .instructions p:lang(zh){line-height:1.85}
-.instructions a{text-decoration:underline;text-underline-offset:.18em;color:var(--blue)}
-.instructions>p{margin:.38em 0 1.1em}
+.steps{padding:0;list-style:none;margin:.79em 0 1.14em;counter-reset:steps;color:var(--soft);font-size:clamp(15px,1.14vw,19px);line-height:1.52}
+.steps .together{white-space:nowrap}
+.steps li{display:flex;align-items:baseline;gap:1em;counter-increment:steps;text-wrap:pretty}
+.steps li+li{margin-top:.55em}
+.steps li::before{content:counter(steps,decimal-leading-zero);flex:none;min-width:1.35em;color:var(--blue);font-size:.86em;font-weight:550;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.steps li:lang(zh){line-height:1.78}
+.steps strong,.details strong{color:var(--ink);font-weight:550}
+.details p+p{margin-top:.65em}
 details{border-top:1px solid var(--rule)}
 details:last-of-type{border-bottom:1px solid var(--rule)}
 summary{list-style:none;justify-content:space-between;min-height:56px;padding:1em 0;font-size:clamp(16px,1.18vw,20px);cursor:pointer;gap:1rem}
@@ -68,9 +74,7 @@ summary::after{content:"";width:1em;height:1em;flex:none;background:linear-gradi
 details[open] summary{color:var(--blue)}
 details[open] summary::after{background-size:100% 1.6px,0 0}
 .details{padding:0 0 1.18rem}
-code{color:var(--ink);white-space:nowrap;font:400 .93em/1.45 ui-monospace,Menlo,Consolas,monospace}
-.cmd{justify-content:space-between;gap:.4em;background:#e7eef5;padding:0 1em;margin:.68rem 0;border-radius:7px;font-size:clamp(14px,1vw,17px)}
-#copy{color:var(--blue);min-height:44px;min-width:3em;font-size:.92em}
+code,kbd{color:var(--blue);white-space:nowrap;font:500 .97em/1.4 DM,system-ui,sans-serif}
 @media(prefers-reduced-motion:no-preference){
   .primary,.primary svg,.back svg,summary{transition:color .24s,background-color .24s,transform .3s}
 }
@@ -78,7 +82,7 @@ code{color:var(--ink);white-space:nowrap;font:400 .93em/1.45 ui-monospace,Menlo,
   .primary:hover{background:#073fae}
   .primary:hover svg{transform:translateY(2px)}
   .back:hover svg{transform:translateX(-3px)}
-  #language:hover,#copy:hover{text-decoration:underline;text-underline-offset:.24em}
+  #language:hover{text-decoration:underline;text-underline-offset:.24em}
   summary:hover{color:var(--blue)}
 }
 @media(max-width:1100px){
@@ -123,7 +127,6 @@ code{color:var(--ink);white-space:nowrap;font:400 .93em/1.45 ui-monospace,Menlo,
   #file-meta{font-size:13px}
   .brand{width:124px}
   nav{font-size:13px}
-  .cmd{font-size:13px;padding-inline:.72em}
 }
 @media(max-height:530px) and (min-width:500px){
   :root{--side:40%;--pad:4vw}
@@ -180,32 +183,28 @@ code{color:var(--ink);white-space:nowrap;font:400 .93em/1.45 ui-monospace,Menlo,
 <main>
   <div class="panel">
     <h1>DKU Online</h1>
-    <p class="intro"><span lang="en">Explore the 3D campus in single-player mode.</span><span lang="zh">在单人模式下探索昆杜的 3D 校园。</span></p>
+    <p class="intro"><span lang="en">Explore DKU’s 3D campus offline. Play solo on your computer without installing anything.</span><span lang="zh">免安装单人版，在电脑上离线探索 3D 校园。</span></p>
     <div class="file">
-      <a class="primary" id="download" href="https://github.com/Jerryypy0414/DKU-Online/releases/download/web-117.11-03/DKU-Web-117.11-03-main.zip" type="application/zip" download="DKU-Web-117.11-03-main.zip" aria-describedby="file-meta" referrerpolicy="no-referrer">
+      <a class="primary" id="download" href="https://github.com/Jerryypy0414/DKU-Online/releases/download/web-117.11-03-portable/DKU-Online-117.11-03-Portable.zip" type="application/zip" download="DKU-Online-117.11-03-Portable.zip" aria-describedby="file-meta" referrerpolicy="no-referrer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
         <span lang="en">Download ZIP</span><span lang="zh">下载 ZIP</span>
       </a>
-      <p id="file-meta"><span>v117.11-03</span><span>293.4 MiB</span></p>
+      <p id="file-meta"><span>v117.11-03</span><span>292.8 MiB</span></p>
     </div>
     <section class="instructions" aria-labelledby="start">
-      <h2 id="start"><span lang="en">Getting started</span><span lang="zh">如何启动</span></h2>
-      <p><span lang="en">Extract the ZIP on your computer. The launcher requires <a href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">Node.js</a>.</span><span lang="zh">在电脑上完整解压 ZIP 文件。启动器需要 <a href="https://nodejs.org/zh-cn/download" target="_blank" rel="noopener noreferrer">Node.js</a>，只需安装一次。</span></p>
-      <details name="system">
-        <summary>Windows</summary>
+      <h2 id="start"><span lang="en">How to play</span><span lang="zh">怎么玩</span></h2>
+      <ol class="steps" role="list">
+        <li><span lang="en">Extract the entire ZIP file.</span><span lang="zh">完整解压下载的 ZIP 文件。</span></li>
+        <li><span lang="en">In the new folder, <span class="together">double-click <code>Play.html</code>.</span></span><span lang="zh">打开新文件夹，<span class="together">双击 <code>Play.html</code>。</span></span></li>
+        <li><span lang="en">Choose a language under <strong class="together">3D campus</strong>. When the tablet appears, press <kbd>Esc</kbd> to enter the campus.</span><span lang="zh">在「3D 校园」下选择语言。看到平板后，<span class="together">按 <kbd>Esc</kbd></span> 进入校园。</span></li>
+      </ol>
+      <details>
+        <summary><span lang="en">Need help opening the game?</span><span lang="zh">打不开游戏？</span></summary>
         <div class="details">
-          <p lang="en">Double-click <code>启动DKU校园.cmd</code> in the extracted folder. When the browser opens, choose your language and enter as a guest.</p>
-          <p lang="zh">在解压后的文件夹中双击 <code>启动DKU校园.cmd</code>。浏览器打开后，选择语言，以游客身份进入。</p>
-        </div>
-      </details>
-      <details name="system">
-        <summary>macOS / Linux</summary>
-        <div class="details">
-          <p lang="en">Open a terminal in the extracted folder and run this command.</p>
-          <p lang="zh">在解压后的文件夹中打开终端，运行以下命令。</p>
-          <div class="cmd"><code id="command">node Start-DKU.cjs</code><button type="button" id="copy" hidden aria-live="polite"></button></div>
-          <p lang="en">Open the address shown in the terminal. Choose your language and enter as a guest.</p>
-          <p lang="zh">在浏览器打开终端显示的地址，选择语言，以游客身份进入。</p>
+          <p lang="en">On a <strong>Mac</strong>, double-click the ZIP to extract it. On <strong>Windows</strong>, right-click the ZIP and choose <strong>Extract All</strong>.</p>
+          <p lang="zh"><strong>Mac</strong> 上双击 ZIP 即可解压。<strong>Windows</strong> 上右键点击 ZIP，选择「全部提取」。</p>
+          <p lang="en">Keep <code>Play.html</code> next to the <code>Campus</code> folder. If the game won’t open, right-click <code>Play.html</code> and choose <strong>Open With</strong>, then Chrome or Edge.</p>
+          <p lang="zh">请把 <code>Play.html</code> 和 <code>Campus</code> 文件夹放在一起。如果双击没能进入游戏，右键点击 <code>Play.html</code>，在「打开方式」中选择 Chrome 或 Edge。</p>
         </div>
       </details>
     </section>
@@ -215,17 +214,13 @@ code{color:var(--ink);white-space:nowrap;font:400 .93em/1.45 ui-monospace,Menlo,
 'use strict'
 const root=document.documentElement
 const toggle=document.getElementById('language')
-const copy=document.getElementById('copy')
-const command=document.getElementById('command')
 const inChinese=()=>root.lang==='zh-CN'
-let resetCopy
 function displayLanguage(){
   const zh=inChinese()
   const home=(location.protocol==='file:'?'../index.html':'../')+(zh?'?lang=zh':'')
   for(const el of document.querySelectorAll('header a'))el.setAttribute('href',home)
   document.title=zh?'下载 · DKU Online':'Download · DKU Online'
   toggle.setAttribute('aria-label',zh?'English':'简体中文')
-  copy.textContent=zh?'复制':'Copy'
 }
 toggle.hidden=false
 toggle.addEventListener('click',()=>{
@@ -234,21 +229,6 @@ toggle.addEventListener('click',()=>{
   try{history.replaceState(null,'',location.pathname+(inChinese()?'?lang=zh':''))}catch{}
 })
 displayLanguage()
-copy.hidden=!navigator.clipboard?.writeText
-copy.addEventListener('click',async()=>{
-  try{
-    await navigator.clipboard.writeText(command.textContent)
-    copy.textContent=inChinese()?'已复制':'Copied'
-  }catch{
-    const range=document.createRange()
-    range.selectNodeContents(command)
-    getSelection().removeAllRanges()
-    getSelection().addRange(range)
-    copy.textContent=inChinese()?'请手动复制':'Copy manually'
-  }
-  clearTimeout(resetCopy)
-  resetCopy=setTimeout(()=>{copy.textContent=inChinese()?'复制':'Copy'},1800)
-})
 // Keep the download link functional without JavaScript or animation assets.
 const still=document.getElementById('still')
 const canvas=document.getElementById('flags')
