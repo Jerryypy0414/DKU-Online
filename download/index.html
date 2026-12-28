@@ -11,8 +11,28 @@
 <meta property="og:url" content="https://jerryypy0414.github.io/DKU-Online/download/">
 <meta property="og:title" content="Download DKU Online">
 <meta property="og:description" content="Play offline on your computer. Extract the ZIP and double-click Play.html.">
-<meta property="og:image" content="https://jerryypy0414.github.io/DKU-Online/assets/film/poster.jpg?v=1a1734fbfb">
+<meta property="og:image" content="https://jerryypy0414.github.io/DKU-Online/assets/campus/pavilion-wide.webp?v=885df7e6fc">
+<meta property="og:image:alt" content="The Water Pavilion reflected in the lake at Duke Kunshan University">
 <script>
+// Use the visitor's wall clock, including after sleep or a time-zone change.
+;(()=>{
+  const html=document.documentElement
+  let timer
+  function checkTime(){
+    clearTimeout(timer)
+    const now=new Date(), hour=now.getHours()
+    const light=hour>=6 && hour<18 ? 'day' : 'night'
+    if(html.dataset.campusLight!==light){
+      html.dataset.campusLight=light
+      window.dispatchEvent(new Event('campuslightchange'))
+    }
+    if(!document.hidden)timer=setTimeout(checkTime,60000-now.getSeconds()*1000-now.getMilliseconds())
+  }
+  window.addEventListener('pageshow',checkTime)
+  window.addEventListener('focus',checkTime)
+  document.addEventListener('visibilitychange',checkTime)
+  checkTime()
+})()
   if(new URLSearchParams(location.search).get('lang')==='zh')document.documentElement.lang='zh-CN'
 </script>
 <style>
@@ -29,9 +49,13 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid cur
 svg{display:block;flex:none}
 [hidden],html:lang(zh) [lang=en],html:lang(en) [lang=zh]{display:none!important}
 ::selection{background:#bbe7ff;color:var(--ink)}
-.scene{position:fixed;inset:0 auto 0 0;width:var(--side);isolation:isolate;overflow:hidden;background:#244767}
-.scene img,.scene canvas,.scene::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:92% 47%;display:block}
-.scene::after{content:"";background:linear-gradient(180deg,#00133368,transparent 27%)}
+.scene{position:fixed;inset:0 auto 0 0;width:var(--side);isolation:isolate;overflow:hidden;background:#10254a;pointer-events:none}
+.scene img,.scene video,.scene::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.scene::after{content:"";background:linear-gradient(180deg,#00132d57,transparent 27%)}
+/* Camera and reflection have the same optical center. Only the water moves. */
+.scene video{top:50%;height:50%;object-position:center top;opacity:0;transition:opacity .45s ease;-webkit-mask-image:linear-gradient(transparent 6%,black 16%);mask-image:linear-gradient(transparent 6%,black 16%)}
+.scene video.playing{opacity:1}
+@media(prefers-reduced-motion:reduce){.scene video{display:none;transition:none}}
 header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:max(3.75svh,env(safe-area-inset-top)) var(--pad) 0}
 .logo{color:white}
 .brand{width:clamp(175px,15vw,258px)}
@@ -91,13 +115,10 @@ code,kbd{color:var(--blue);white-space:nowrap;font:500 .97em/1.4 DM,system-ui,sa
   .file{gap:18px}
   .primary{padding-inline:1.28em}
 }
-@media(min-width:871px) and (aspect-ratio > 4/5) and (max-aspect-ratio:31/20){
-  .scene img,.scene canvas{object-position:48% 48%}
-}
-@media(max-width:870px),(max-aspect-ratio:4/5){
+@media(max-width:680px),(max-aspect-ratio:5/4){
   :root{--side:0%;--pad:6vw}
-  .scene{position:relative;width:100%;height:clamp(38vw,32svh,46vw)}
-  .scene::after{background:linear-gradient(180deg,#00163495,transparent 68%)}
+  .scene{position:relative;width:100%;height:clamp(44vw,36svh,52vw)}
+  .scene::after{background:linear-gradient(180deg,#00132dc9,transparent 41%)}
   header{padding-top:max(2.1svh,env(safe-area-inset-top));color:white}
   .brand{width:clamp(130px,33vw,194px)}
   nav{font-size:14px;gap:1.85em}
@@ -111,9 +132,16 @@ code,kbd{color:var(--blue);white-space:nowrap;font:500 .97em/1.4 DM,system-ui,sa
   .intro{font-size:clamp(16px,3vw,20px)}
   summary{padding:.91em 0}
 }
+@media(min-width:681px) and (max-width:870px) and (aspect-ratio > 5/4){
+  .brand{width:152px}
+  .file{gap:14px}
+  #file-meta span{display:block}
+  #file-meta span+span::before{display:none}
+  .primary{font-size:15px}
+  .instructions{margin-top:30px}
+}
 @media(max-width:580px){
-  .scene{height:clamp(184px,30svh,65vw)}
-  .scene img,.scene canvas{object-position:76% 49%}
+  .scene{height:clamp(max(218px,46vw),30svh,65vw)}
   .file{gap:17px}
   #file-meta span{display:block}
   #file-meta span+span::before{display:none}
@@ -128,7 +156,7 @@ code,kbd{color:var(--blue);white-space:nowrap;font:500 .97em/1.4 DM,system-ui,sa
   .brand{width:124px}
   nav{font-size:13px}
 }
-@media(max-height:530px) and (min-width:500px){
+@media(max-height:530px) and (min-width:500px) and (min-aspect-ratio:7/5){
   :root{--side:40%;--pad:4vw}
   .scene{position:fixed;width:var(--side);height:100%}
   header{color:var(--ink);padding-top:9px}
@@ -145,11 +173,13 @@ code,kbd{color:var(--blue);white-space:nowrap;font:500 .97em/1.4 DM,system-ui,sa
 </head>
 <body>
 <div class="scene" aria-hidden="true">
-  <picture>
-    <source media="(min-width:871px) and (aspect-ratio > 4/5) and (max-aspect-ratio:31/20)" srcset="../assets/campus/land-portrait.webp?v=36a36e70b8">
-    <img id="still" src="../assets/campus/land-landscape.webp?v=2da69bb203" fetchpriority="high" alt="">
-  </picture>
-  <canvas id="flags" hidden></canvas>
+  <noscript>
+    <picture>
+      <source media="(min-width:681px) and (aspect-ratio > 5/4) and (max-aspect-ratio:3/1), (min-width:500px) and (max-height:530px) and (min-aspect-ratio:7/5) and (max-aspect-ratio:3/1)" srcset="../assets/campus/pavilion-tall-day.webp?v=bc6efaa8d6">
+      <img id="still" src="../assets/campus/pavilion-wide-day.webp?v=e085d167c0" fetchpriority="high" alt="">
+    </picture>
+  </noscript>
+  <video id="reflection" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video>
 </div>
 <header>
   <a class="logo" href="../" aria-label="DKU Online"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 447 102" role="img" aria-label="DKU Online" class="brand">
@@ -185,18 +215,18 @@ code,kbd{color:var(--blue);white-space:nowrap;font:500 .97em/1.4 DM,system-ui,sa
     <h1>DKU Online</h1>
     <p class="intro"><span lang="en">Explore DKU’s 3D campus offline. Play solo on your computer without installing anything.</span><span lang="zh">免安装单人版，在电脑上离线探索 3D 校园。</span></p>
     <div class="file">
-      <a class="primary" id="download" href="https://github.com/Jerryypy0414/DKU-Online/releases/download/web-117.11-03-portable-r2/DKU-Online-117.11-03-Portable.zip" type="application/zip" download="DKU-Online-117.11-03-Portable.zip" aria-describedby="file-meta" referrerpolicy="no-referrer">
+      <a class="primary" id="download" href="https://github.com/Jerryypy0414/DKU-Online/releases/download/web-118-portable/DKU-Online-118-Portable.zip" type="application/zip" download="DKU-Online-118-Portable.zip" aria-describedby="file-meta" referrerpolicy="no-referrer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
         <span lang="en">Download ZIP</span><span lang="zh">下载 ZIP</span>
       </a>
-      <p id="file-meta"><span>v117.11-03</span><span>292.8 MiB</span></p>
+      <p id="file-meta"><span>Web118</span><span>298.5 MiB</span></p>
     </div>
     <section class="instructions" aria-labelledby="start">
       <h2 id="start"><span lang="en">How to play</span><span lang="zh">怎么玩</span></h2>
       <ol class="steps" role="list">
         <li><span lang="en">Extract the entire ZIP file.</span><span lang="zh">完整解压下载的 ZIP 文件。</span></li>
         <li><span lang="en">In the new folder, <span class="together">double-click <code>Play.html</code>.</span></span><span lang="zh">打开新文件夹，<span class="together">双击 <code>Play.html</code>。</span></span></li>
-        <li><span lang="en">Choose a language under <strong class="together">3D campus</strong>. When the tablet appears, press <kbd>Esc</kbd> to enter the campus.</span><span lang="zh">在「3D 校园」下选择语言。看到平板后，<span class="together">按 <kbd>Esc</kbd></span> 进入校园。</span></li>
+        <li><span lang="en">Choose <strong>Orientation</strong> for the story. To explore freely, pick a language under <strong class="together">3D campus</strong> and press <kbd>Esc</kbd> when the tablet opens.</span><span lang="zh">点「迎新」进入新剧情。想自由漫游，在「3D 校园」下选择语言，看到平板后<span class="together">按 <kbd>Esc</kbd>。</span></span></li>
       </ol>
       <details>
         <summary><span lang="en">Need help opening the game?</span><span lang="zh">打不开游戏？</span></summary>
@@ -229,55 +259,69 @@ toggle.addEventListener('click',()=>{
   try{history.replaceState(null,'',location.pathname+(inChinese()?'?lang=zh':''))}catch{}
 })
 displayLanguage()
-// Keep the download link functional without JavaScript or animation assets.
-const still=document.getElementById('still')
-const canvas=document.getElementById('flags')
+// Keep the download usable if motion is disabled or the network is slow.
+const water=document.getElementById('reflection')
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
-const cameras={"tall":{"W":1080,"H":2160,"x":488,"y":952,"w":528,"h":220,"col":6,"row":10,"fps":30,"frames":180,"tiles":["../assets/campus/flag-portrait-0.webp?v=7296affa5f","../assets/campus/flag-portrait-1.webp?v=540ed05abf","../assets/campus/flag-portrait-2.webp?v=702a0974cb"]},"wide":{"W":2048,"H":1152,"x":1444,"y":388,"w":448,"h":184,"col":6,"row":10,"fps":30,"frames":180,"tiles":["../assets/campus/flag-landscape-0.webp?v=66a50796c5","../assets/campus/flag-landscape-1.webp?v=c316b263bb","../assets/campus/flag-landscape-2.webp?v=b0d730b170"]}}
-let camera=0, raf, visible=true, paint
-function sync(){
-  cancelAnimationFrame(raf)
-  if(paint&&visible&&!document.hidden&&!motion.matches)raf=requestAnimationFrame(paint)
-}
-async function animateFlags(){
-  const id=++camera
-  paint=null
-  canvas.hidden=true
-  sync()
-  if(motion.matches||navigator.connection?.saveData)return
-  await still.decode()
-  if(camera!==id)return
-  const spec=still.naturalWidth===cameras.tall.W?cameras.tall:cameras.wide
-  const {W,H,x,y,w,h,col,row,frames,fps}=spec
-  const sheets=await Promise.all(spec.tiles.map(async src=>{
-    const img=new Image()
-    img.src=src
-    await img.decode()
-    return img
-  }))
-  if(camera!==id||still.naturalWidth!==W)return
-  canvas.width=W
-  canvas.height=H
-  const ctx=canvas.getContext('2d',{alpha:false})
-  ctx.drawImage(still,0,0)
-  canvas.hidden=false
-  let last=-1
-  paint=function wave(time){
-    const frame=Math.floor(time*fps/1000)%frames
-    if(frame!==last){
-      ctx.drawImage(sheets[Math.floor(frame/(row*col))],frame%col*w,Math.floor(frame/col)%row*h,w,h,x,y,w,h)
-      last=frame
-    }
-    raf=requestAnimationFrame(wave)
+const sideLayout=matchMedia('(min-width:681px) and (aspect-ratio > 5/4) and (max-aspect-ratio:3/1), (min-width:500px) and (max-height:530px) and (min-aspect-ratio:7/5) and (max-aspect-ratio:3/1)')
+const lakeViews={"day":{"wide":{"poster":"../assets/campus/pavilion-wide-day.webp?v=e085d167c0","water":"../assets/campus/pavilion-wide-day-water.mp4?v=c07b43def2"},"tall":{"poster":"../assets/campus/pavilion-tall-day.webp?v=bc6efaa8d6","water":"../assets/campus/pavilion-tall-day-water.mp4?v=3022bae11b"}},"night":{"wide":{"poster":"../assets/campus/pavilion-wide.webp?v=885df7e6fc","water":"../assets/campus/pavilion-wide-water.mp4?v=19edb94d29"},"tall":{"poster":"../assets/campus/pavilion-tall.webp?v=b9f24ca5fd","water":"../assets/campus/pavilion-tall-water.mp4?v=cd699886b4"}}}
+let inView=true, generation=0, clip=''
+function stopLake(){
+  water.classList.remove('playing')
+  if(water.hasAttribute('src')){
+    water.pause()
+    water.removeAttribute('src')
+    water.load()
   }
-  sync()
 }
-function refresh(){animateFlags().catch(()=>{})}
-if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(still)
-document.addEventListener('visibilitychange',sync)
-motion.addEventListener('change',refresh)
-still.addEventListener('load',refresh)
-if(still.complete)refresh()
+function updateLake(){
+  if(!clip||motion.matches||navigator.connection?.saveData){stopLake();return}
+  if(!inView||document.hidden){water.pause();return}
+  if(water.getAttribute('src')!==clip)water.src=clip
+  water.muted=true
+  water.play().catch(()=>{})
+}
+function showLake(){
+  const id=++generation
+  const shape=sideLayout.matches?'tall':'wide'
+  const light=root.dataset.campusLight
+  function load(period){
+    const view=lakeViews[period][shape]
+    const next=new Image()
+    next.alt=''
+    next.fetchPriority='high'
+    next.dataset.light=period
+    next.onload=()=>{
+      if(id!==generation)return
+      stopLake()
+      const current=document.getElementById('still')
+      next.id='still'
+      if(current)current.replaceWith(next)
+      else water.before(next)
+      clip=view.water
+      updateLake()
+    }
+    next.onerror=()=>{
+      if(id===generation&&period===light&&!document.getElementById('still'))load(light==='day'?'night':'day')
+    }
+    next.src=view.poster
+  }
+  load(light)
+}
+water.addEventListener('playing',()=>{
+  if(water.getAttribute('src')===clip)water.classList.add('playing')
+})
+water.addEventListener('error',()=>water.classList.remove('playing'))
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+  inView=entry.isIntersecting
+  updateLake()
+}).observe(document.querySelector('.scene'))
+document.addEventListener('visibilitychange',updateLake)
+window.addEventListener('pageshow',updateLake)
+motion.addEventListener('change',updateLake)
+window.addEventListener('campuslightchange',showLake)
+sideLayout.addEventListener('change',showLake)
+showLake()
+
 </script>
 <!--
 Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
